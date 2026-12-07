@@ -47,6 +47,7 @@ export interface OpenSourceItem {
   name: string;
   kind: string;
   summary: string;
+  highlights: string[];
   installCmd: string;
   links: { label: string; url: string }[];
 }
@@ -70,6 +71,13 @@ export interface PortfolioCopy {
     triadNodes: { id: ProjectId; title: string; subtitle: string; tag: string }[];
     triadCore: string;
   };
+  perspective: {
+    question: string;
+    quietLine: string;
+    bioLine: string;
+    exploringLabel: string;
+    exploringItems: string[];
+  };
   work: {
     eyebrow: string;
     heading: string;
@@ -81,6 +89,7 @@ export interface PortfolioCopy {
   };
   openSource: {
     heading: string;
+    subtitle: string;
     copyCmd: string;
     copied: string;
     items: OpenSourceItem[];
@@ -148,54 +157,70 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
     },
     hero: {
       eyebrow: 'AI ENGINEER · MATHEMATICS & CS',
-      headline: 'Verified AI systems grounded in math and structure.',
+      headline: 'Building reliable AI through explicit structure and verification.',
       subtext:
-        'Combining topology, knowledge graphs, and AST verification to build reliable multimodal models and agent systems. Top 2 at MediaEval 2026.',
+        'Mathematics & Computer Science student at VNU-HCM. I build medical vision-language models, graph-grounded agents, and static analysis tools in Python and Rust.',
       primaryCta: 'Selected work',
       secondaryCta: 'Download CV',
-      triadCaption: 'Select a structural layer to inspect the system',
-      triadCore: 'Stochastic Model',
+      triadCaption: 'Click any system to inspect its architecture and benchmarks',
+      triadCore: 'AI Output',
       triadNodes: [
         {
           id: 'lemma',
-          title: 'Graph-RAG & SymPy',
-          subtitle: 'Prerequisite graphs + symbolic grading',
+          title: 'Prerequisite Graph & SymPy',
+          subtitle: 'Checks math steps and keeps tutoring grounded',
           tag: 'Lemma',
         },
         {
           id: 'proven',
-          title: 'AST & Mutation Gate',
-          subtitle: '9-language call graphs + live mutants',
+          title: 'AST Slice & Mutation Tests',
+          subtitle: 'Catches tests that pass on broken code',
           tag: 'Proven',
         },
         {
           id: 'cata',
-          title: 'Topological Features',
-          subtitle: 'Cubical TDA + Qwen2.5-3B QLoRA',
+          title: 'Topological Features (TDA)',
+          subtitle: 'Reduces counting and shape errors in medical VQA',
           tag: 'CATA',
         },
       ],
     },
+    perspective: {
+      question:
+        'Can we give models better structure instead of expecting scale to discover everything?',
+      quietLine:
+        'just a man trying to understand structure in a universe full of noise.',
+      bioLine:
+        'I study Mathematics & Computer Science and spend most of my time understanding how systems see, reason, remember, and fail.',
+      exploringLabel: 'currently exploring',
+      exploringItems: [
+        'medical vision-language models',
+        'topological & structural reasoning',
+        'graph-based intelligence',
+        'agentic systems',
+        '3D, spatial & multimodal reasoning',
+      ],
+    },
     work: {
-      eyebrow: 'SELECTED SYSTEMS & RESEARCH',
-      heading: 'Three systems built to constrain and verify AI.',
+      eyebrow: 'SELECTED WORK',
+      heading: 'Systems and research projects',
       readArchitecture: 'Read architecture',
       playDemo: 'Play demo',
       pauseDemo: 'Pause demo',
-      openFullColorHint: 'Hover or play to inspect live UI colors',
+      openFullColorHint: 'Hover or play to view live UI colors',
       projects: [
         {
           id: 'lemma',
           name: 'Lemma',
           period: 'Feb 2026 - Present',
-          tagline: 'Graph-RAG Multi-Agent Tutor with Verified Mathematical Reasoning',
+          tagline: '1-on-1 AI tutor with Neo4j prerequisite graphs and symbolic math grading',
           summary:
-            'Deterministic prerequisite graphs, symbolic SymPy checks, and a call-stack dialogue state that keep an AI tutor grounded step by step.',
+            'Turns textbooks and slides into a prerequisite-ordered course, guides learners step by step on a live board, and checks algebra with SymPy instead of trusting LLM guesswork.',
           stack: ['Python', 'Neo4j', 'Qdrant', 'LangChain', 'SymPy', 'FastEmbed'],
           metrics: [
-            { value: '1-3 hop', label: 'Prerequisite subgraph retrieval' },
-            { value: '3 agents', label: 'Tutor, Critic, Grader blackboard' },
-            { value: 'Call stack', label: 'Isolated frames + rollback' },
+            { value: '47K LOC', label: 'Python backend, 700+ automated tests' },
+            { value: '3 agents', label: 'Tutor, Critic, and Grader verification' },
+            { value: '1-3 hop', label: 'Prerequisite Graph-RAG retrieval' },
           ],
           links: {
             primaryLabel: 'Live app',
@@ -204,50 +229,50 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             secondaryUrl: LINKS.lemmaRepo,
           },
           sheet: {
-            problemTitle: 'Why standard AI tutors fail',
+            problemTitle: 'Why standard AI tutors break down',
             problemBody:
-              'Chatbots dump complete solutions that create an illusion of understanding, hallucinate algebraic steps, let side tangents pollute lesson context, and write unverified guesses into learner memory.',
-            architectureTitle: 'Core architecture',
+              'Generic chatbots print full answers that create an illusion of understanding, make quiet algebra mistakes, lose track of the main lesson when students ask side questions, and save unverified guesses into learner memory.',
+            architectureTitle: 'How Lemma works',
             architecturePoints: [
               {
-                title: 'Multimodal Ingestion & Prerequisite Graph',
+                title: 'Document Ingestion & Prerequisite Graph',
                 detail:
-                  'Parses PDF, PPTX, and DOCX sources into a schema-validated section tree and a Neo4j prerequisite knowledge graph, deduplicating concepts via 384-d embeddings plus batched LLM adjudication.',
+                  'Parses PDF, PPTX, and DOCX files into a schema-validated section tree and builds a Neo4j prerequisite graph. Duplicate concepts are merged using 384-d embeddings with batched LLM adjudication.',
               },
               {
-                title: 'Small-to-Big Reverse-HyDE Graph-RAG',
+                title: 'Small-to-Big Graph-RAG (Reverse HyDE)',
                 detail:
-                  'Queries match LLM-generated bilingual questions stored in Qdrant, fetch the parent sections, then expand 1-3 hop prerequisite subgraphs via batched Cypher queries.',
+                  'Each query matches bilingual study questions indexed in Qdrant, fetches the parent textbook section, and expands its 1-3 hop prerequisite subgraph in Neo4j.',
               },
               {
-                title: 'Tutor, Critic, Grader Shared Blackboard',
+                title: 'Tutor, Critic, and Grader on a Shared Blackboard',
                 detail:
-                  'Tutor streams lessons with Socratic checkpoints and inline ReAct tools (SymPy symbolic equivalence and gap diagnosis). Critic checks drafts against source context and unlearned prerequisites. Grader checks typed or handwritten steps and persists misconceptions only when backed by a verbatim quote.',
+                  'Tutor teaches in short steps with Socratic checkpoints and inline SymPy math verification. Critic checks drafts against the source text and missing prerequisites. Grader checks typed or handwritten steps and logs a misconception only when backed by a verbatim quote.',
               },
               {
                 title: 'Call-Stack Dialogue State & Graph-FSRS',
                 detail:
-                  'Side questions execute in isolated context frames that return a one-sentence digest to the paused step; interruptions roll history back to what the learner actually heard. Reviewing a concept propagates 0.35x stability credit to learned prerequisites in FSRS-4.5.',
+                  'Side questions run in isolated context frames and return only a one-sentence summary to the main lesson. Interruptions roll history back to what the learner actually heard, and reviewing a concept gives 0.35x stability credit to its prerequisites in FSRS-4.5.',
               },
             ],
-            resultsTitle: 'Live product & interactive walkthrough',
+            resultsTitle: 'Live deployment & walkthrough',
             resultsSummary:
-              'Deployed publicly on Railway with dual local persistence (offline JSON graph + embedded Qdrant) and a 47K-line Python backend covered by 700+ unit and E2E tests.',
-            mediaCaption: 'Live classroom session recording from Lemma (full color).',
+              'Deployed publicly on Railway with dual local storage (offline JSON graph + embedded Qdrant) so the full backend runs cleanly with or without external database containers.',
+            mediaCaption: 'Recorded session from Lemma live classroom (original colors).',
           },
         },
         {
           id: 'proven',
           name: 'Proven',
           period: 'Mar 2026 - Present',
-          tagline: 'AST Context & Mutation-Testing Engine for AI Coding Agents',
+          tagline: 'Rust CLI that stops AI coding agents from writing false-green tests',
           summary:
-            'A Rust CLI across 9 languages that slices 3-hop AST context and runs live mutation testing so agents cannot ship passing tests over broken logic.',
+            'Extracts 3-hop AST call-graph context across 9 languages so coding agents read 71% less code, then injects live code mutations to reject tests that pass without catching real bugs.',
           stack: ['Rust', 'tree-sitter', 'Rayon', 'AST Analysis', 'Mutation Testing'],
           metrics: [
-            { value: '99.4%', label: 'Mutants killed (120 OSS repos)' },
-            { value: '-71.2%', label: 'Agent source lines read' },
-            { value: '2.1x', label: 'Gain over Flash-to-Pro scaling' },
+            { value: '99.4%', label: 'Mutants killed across 120 OSS repos' },
+            { value: '-71.2%', label: 'Fewer source lines read by agents' },
+            { value: '2.1x', label: 'Gain over Flash-to-Pro model scaling' },
           ],
           links: {
             primaryLabel: 'GitHub',
@@ -256,35 +281,35 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             secondaryUrl: LINKS.provenBenchmark,
           },
           sheet: {
-            problemTitle: 'The false-green testing problem',
+            problemTitle: 'Why AI-written tests pass on broken code',
             problemBody:
-              'Without deterministic tooling, coding agents read entire source files (wasting over 70% of context) and write shallow tests that exit 0 while missing boundary bugs or legalizing broken implementations.',
+              'Without deterministic tooling, coding agents read whole files (wasting over 70% of context) and write shallow tests that exit 0 while missing edge cases or locking in existing bugs as expected behavior.',
             architectureTitle: 'Four-stage Rust verification pipeline',
             architecturePoints: [
               {
                 title: 'Blind Spec Discovery',
                 detail:
-                  'Extracts invariants from docs, docstrings, git history, and sibling guards before exposing implementation code, preventing the agent from mirroring bugs as expected behavior.',
+                  'Collects requirements from docs, docstrings, git history, and sibling guards before showing the implementation, stopping the agent from mirroring buggy code.',
               },
               {
                 title: '9-Language Scoped AST & Call Graph',
                 detail:
-                  'Indexes Python, Rust, Go, TypeScript, JavaScript, C, C++, Java, and C# via tree-sitter and Rayon, returning only 3-hop neighbors and achieving 99.4%-99.99% context compression on monorepos.',
+                  'Uses tree-sitter and Rayon across Python, Rust, Go, TypeScript, JavaScript, C, C++, Java, and C# to return only 3-hop neighbors, compressing monorepo context by 99.4%-99.99%.',
               },
               {
                 title: 'RAII Live AST Mutation Gate',
                 detail:
-                  'Mutates operators directly on disk, executes the native test runner, rejects surviving mutants back to the agent, and guarantees automatic file restoration via Rust RAII.',
+                  'Injects small operator bugs on disk, runs the native test suite, feeds surviving mutants back to the agent, and guarantees file restoration via Rust RAII.',
               },
               {
-                title: 'Cross-Repository Failure Memory',
+                title: 'Reusable Cross-Repo Failure Memory',
                 detail:
-                  'Distills recurring surviving-mutant patterns into concise (<80-token) reusable rules that transfer across languages and repositories.',
+                  'Distills recurring missed-bug patterns into short (<80-token) rules that transfer across languages and repositories.',
               },
             ],
-            resultsTitle: 'Empirical benchmarks (120 OSS + 36 fault-seeded repos)',
+            resultsTitle: 'Benchmarks across 120 OSS and 36 fault-seeded repos',
             resultsSummary:
-              'Across 120 open-source repositories (831 AST mutants, 100% native pass baseline), pairing Gemini Flash with Proven outperformed unassisted Gemini Pro while reading 71.2% fewer lines. On 36 fault-seeded repos, Flash + Proven caught 36/36 real bugs with 0% false-green legalization.',
+              'On 120 open-source repositories (831 AST mutants, 100% native pass baseline), Gemini Flash with Proven beat unassisted Gemini Pro while reading 71.2% fewer lines. On 36 fault-seeded repos, Flash + Proven caught 36/36 real bugs with 0% false-green tests.',
             tableHeaders: ['Configuration', 'Mutants Killed', 'Full-Kill Repos', 'Lines Read'],
             tableRows: [
               { config: 'Gemini Pro Vanilla (120 repos)', col1: '93.14% (774/831)', col2: '76.7% (92/120)', col3: '51,632' },
@@ -300,14 +325,14 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'cata',
           name: 'CATA',
           period: 'Apr 2026 - Jun 2026',
-          tagline: 'Topology-Aware Vision-Language Model for Medical VQA',
+          tagline: 'Medical vision-language model with topological features for GI endoscopy',
           summary:
-            'Injects patch-level cubical persistent homology into visual tokens and decoder adapters of Qwen2.5-3B to fix spatial and counting failures in GI endoscopy.',
+            'Adds patch-level topological descriptors (GUDHI) into ViT visual tokens and the last 8 decoder layers of Qwen2.5-3B (QLoRA) to fix counting and shape errors on endoscopic images.',
           stack: ['PyTorch', 'Qwen2.5-3B', 'QLoRA', 'ViT/timm', 'GUDHI (TDA)'],
           metrics: [
             { value: 'Top 2', label: 'MediaEval 2026 Task 2' },
-            { value: '0.472', label: 'BLEU (15,955 test samples)' },
-            { value: '8.47/10', label: 'Private judge (3,768 samples)' },
+            { value: '0.472', label: 'BLEU on 15,955 test samples' },
+            { value: '8.47/10', label: 'Private judge on 3,768 samples' },
           ],
           links: {
             primaryLabel: 'Read paper (PDF)',
@@ -315,30 +340,30 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             statusNote: 'Research Code · Upon Request',
           },
           sheet: {
-            problemTitle: 'Spatial and counting blind spots in medical VLMs',
+            problemTitle: 'Counting and shape blind spots in medical VLMs',
             problemBody:
-              'Generative vision-language models often produce fluent clinical text while missing polyp counts, lesion boundaries, or instrument geometry in gastrointestinal endoscopy images.',
+              'Generative vision-language models often write fluent clinical descriptions while miscounting polyps, missing lesion boundaries, or confusing instrument shapes in endoscopy images.',
             architectureTitle: 'Clinical-Aware Topological Adaptation',
             architecturePoints: [
               {
-                title: 'Patch-Level Cubical Persistent Homology',
+                title: 'Patch-Level Persistent Homology (GUDHI)',
                 detail:
-                  'Computes localized topological descriptors over endoscopic image patches using GUDHI, capturing connected components and loops that remain stable under lighting and viewpoint changes.',
+                  'Extracts cubical topological descriptors across image patches to capture connected regions and loops that stay stable under lighting and camera angle shifts.',
               },
               {
                 title: 'Gated Visual TDA Fusion',
                 detail:
-                  'A residual, gated fusion layer injects patch-level topological descriptors into tokens from a frozen ViT/timm visual encoder before language projection.',
+                  'A residual gated layer fuses patch-level topological vectors directly into visual tokens from a frozen ViT/timm encoder before language projection.',
               },
               {
-                title: 'Final-8-Layer Gated TDA Adapters + QLoRA',
+                title: 'Gated TDA Adapters in the Last 8 Decoder Layers',
                 detail:
-                  'Fine-tunes Qwen2.5-3B-Instruct with QLoRA (r = 16, alpha = 32) while conditioning the last 8 decoder layers with bottleneck Gated TDA Adapters (dim = 32).',
+                  'Fine-tunes Qwen2.5-3B-Instruct with QLoRA (r = 16, alpha = 32) while conditioning the final 8 decoder layers through bottleneck TDA adapters (dim = 32).',
               },
             ],
-            resultsTitle: 'Ablation & official MediaEval 2026 evaluation',
+            resultsTitle: 'Ablation & official MediaEval 2026 results',
             resultsSummary:
-              'In ablation on Kvasir-VQA-x1, topological conditioning lifted BLEU from 0.354 to 0.451. The final model reached BLEU 0.472 and ROUGE-L 0.687 on the 15,955-sample test set, earned 8.47/10 overall (9.84 clarity) from the official Qwen3.6-27B judge on 3,768 unseen private samples, and achieved 9.21 factual correctness on Task 2 explanations.',
+              'In ablation on Kvasir-VQA-x1, adding topological conditioning lifted BLEU from 0.354 to 0.451. The final model reached BLEU 0.472 and ROUGE-L 0.687 on the 15,955-sample test set, scored 8.47/10 overall (9.84 clarity) on 3,768 unseen private samples, and reached 9.21 factual correctness on Task 2 explanations.',
             tableHeaders: ['Model Variant', 'BLEU', 'ROUGE-L', 'METEOR'],
             tableRows: [
               { config: 'Image-only Baseline (Qwen2.5-3B QLoRA)', col1: '0.354', col2: '0.570', col3: '0.586' },
@@ -346,21 +371,28 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
               { config: '+ Visual TDA + Gated TDA Adapter', col1: '0.451', col2: '0.677', col3: '0.687' },
               { config: 'Final CATA (15,955-sample Full Test)', col1: '0.472', col2: '0.687', col3: '0.692', highlight: true },
             ],
-            mediaCaption: 'Qualitative GI endoscopy examples and CATA topological saliency heatmaps (authentic medical color).',
+            mediaCaption: 'Endoscopy examples and CATA topological saliency heatmaps (original medical colors).',
           },
         },
       ],
     },
     openSource: {
       heading: 'Open-source tools',
+      subtitle:
+        'Lightweight utilities built to fix recurring friction in ML experiments and AI-assisted software engineering.',
       copyCmd: 'Copy install command',
       copied: 'Copied',
       items: [
         {
           name: 'Runprint (qr)',
-          kind: 'PyPI Package · v0.1.14',
+          kind: 'Python CLI & SDK · PyPI v0.1.14 · 129 tests',
           summary:
-            'Local-first, zero-telemetry ML experiment and reproducibility tracker capturing git diffs, hardware specs, and metrics in a clean .qr folder.',
+            'Local-first ML experiment supervisor that wraps any training command (qr run -- python train.py) or Python script with zero cloud accounts, Docker, or telemetry.',
+          highlights: [
+            'Snapshots exact Git commit, uncommitted git.diff patches, AST-detected imports, pip-freeze locks, and GPU/CPU specs into a local .qr/ SQLite store.',
+            'Scans logs for swallowed CUDA fatal errors and OOM crashes hidden inside try/except blocks so broken runs never report a false exit 0.',
+            'Replays any past experiment in one command (qr rerun <id> --reproduce) inside an isolated Git worktree, with a built-in web UI (qr ui) for side-by-side diffs.',
+          ],
           installCmd: 'pip install runprint',
           links: [
             { label: 'PyPI', url: LINKS.runprintPypi },
@@ -369,9 +401,14 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         },
         {
           name: 'M-YAGNI',
-          kind: 'Coding Agent Skill',
+          kind: 'Coding Agent Skill · 6 Rules',
           summary:
-            'Installable engineering skill balancing concrete-first simplicity with strategic boundaries and low-cost refactorability.',
+            'Installable engineering ruleset for AI coding agents (Claude Code, Cursor, Codex, Antigravity) that stops models from generating speculative abstractions and dead wrapper layers.',
+          highlights: [
+            'Enforces Concrete First and the Rule of Three: duplicate simple logic across 1-2 call sites before abstracting, banning premature generic interfaces.',
+            'Draws thin boundaries only around real external edges (databases, APIs, frameworks) while keeping core domain control flow flat and explicit.',
+            'Requires contract and edge-case tests for behavior that exists today, forbidding tests or config flags built for hypothetical future features.',
+          ],
           installCmd: 'npx skills add ltcd0475/m-yagni --skill m-yagni',
           links: [{ label: 'GitHub', url: LINKS.myagniRepo }],
         },
@@ -401,7 +438,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       ],
       contactHeading: 'Get in touch',
       contactNote:
-        'Open to AI Engineer and Applied Research roles (Intern, Fresher, Junior) and research collaborations.',
+        'Open to AI Engineer and Applied Research roles (Intern, Fresher, Junior) as well as research collaborations.',
       copyEmail: 'Copy email',
       copiedEmail: 'Copied',
       downloadCv: 'Download CV',
@@ -426,38 +463,54 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       langToggleLabel: 'Đổi ngôn ngữ',
     },
     hero: {
-      eyebrow: 'KỸ SƯ AI · TOÁN - TIN HỌC',
-      headline: 'Hệ thống AI có kiểm chứng từ nền tảng toán và cấu trúc.',
+      eyebrow: 'AI ENGINEER · TOÁN - TIN HỌC',
+      headline: 'Xây dựng hệ thống AI đáng tin cậy bằng cấu trúc tường minh và kiểm chứng.',
       subtext:
-        'Kết hợp tô-pô, đồ thị tri thức và kiểm chứng AST để xây dựng mô hình đa phương thức và hệ thống tác tử đáng tin cậy. Top 2 MediaEval 2026.',
+        'Sinh viên Toán - Tin học tại ĐHKHTN (ĐHQG-HCM). Tôi phát triển mô hình thị giác - ngôn ngữ y khoa, hệ thống agent neo trên đồ thị và công cụ phân tích code bằng Python, Rust.',
       primaryCta: 'Dự án tiêu biểu',
       secondaryCta: 'Tải CV (PDF)',
-      triadCaption: 'Chọn một lớp cấu trúc để xem hệ thống tương ứng',
-      triadCore: 'Mô hình AI',
+      triadCaption: 'Bấm vào từng hệ thống để xem kiến trúc và kết quả thực nghiệm',
+      triadCore: 'Đầu ra AI',
       triadNodes: [
         {
           id: 'lemma',
-          title: 'Graph-RAG & SymPy',
-          subtitle: 'Đồ thị tiên quyết + chấm toán ký hiệu',
+          title: 'Đồ thị tiên quyết & SymPy',
+          subtitle: 'Kiểm tra từng bước biến đổi toán và bám sát giáo trình',
           tag: 'Lemma',
         },
         {
           id: 'proven',
-          title: 'AST & Đột biến Mã',
-          subtitle: 'Call-graph 9 ngôn ngữ + kiểm thử sống',
+          title: 'Cắt lát AST & Mutation Test',
+          subtitle: 'Loại bỏ các bài test xanh giả trên code lỗi',
           tag: 'Proven',
         },
         {
           id: 'cata',
-          title: 'Đặc trưng Tô-pô',
-          subtitle: 'Cubical TDA + Qwen2.5-3B QLoRA',
+          title: 'Đặc trưng Tô-pô (TDA)',
+          subtitle: 'Giảm lỗi đếm và hình dạng trên ảnh nội soi y khoa',
           tag: 'CATA',
         },
       ],
     },
+    perspective: {
+      question:
+        'Liệu ta có thể đưa cấu trúc tốt hơn vào mô hình, thay vì chờ quy mô tự học ra mọi thứ?',
+      quietLine:
+        'chỉ là một người đang tìm cách hiểu cấu trúc giữa một thế giới đầy nhiễu.',
+      bioLine:
+        'Tôi học Toán - Tin học và dành phần lớn thời gian tìm hiểu cách một hệ thống nhìn, suy luận, ghi nhớ và sai ở đâu.',
+      exploringLabel: 'đang tìm hiểu sâu',
+      exploringItems: [
+        'mô hình thị giác - ngôn ngữ trong y khoa',
+        'suy luận dựa trên tô-pô và cấu trúc',
+        'trí tuệ dựa trên đồ thị (graph intelligence)',
+        'hệ thống đa tác tử (agentic systems)',
+        'suy luận không gian 3D và đa phương thức',
+      ],
+    },
     work: {
-      eyebrow: 'HỆ THỐNG & NGHIÊN CỨU TIÊU BIỂU',
-      heading: 'Ba hệ thống dùng cấu trúc hình thức để kiểm chứng AI.',
+      eyebrow: 'DỰ ÁN TRỌNG TÂM',
+      heading: 'Các hệ thống và nghiên cứu tiêu biểu',
       readArchitecture: 'Xem kiến trúc',
       playDemo: 'Phát video',
       pauseDemo: 'Tạm dừng',
@@ -467,14 +520,14 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'lemma',
           name: 'Lemma',
           period: 'Thg 2 2026 - Hiện tại',
-          tagline: 'Gia sư Đa tác tử Graph-RAG với Suy luận Toán học Có Kiểm chứng',
+          tagline: 'Gia sư AI 1-kèm-1 dùng đồ thị tiên quyết Neo4j và chấm toán bằng SymPy',
           summary:
-            'Kết hợp đồ thị tiên quyết Neo4j, kiểm tra ký hiệu SymPy và trạng thái hội thoại dạng call-stack giúp gia sư AI luôn bám sát tài liệu gốc.',
+            'Chuyển giáo trình và slide thành lộ trình học theo kiến thức nền, hướng dẫn từng bước trên bảng trực quan và kiểm tra biến đổi đại số bằng SymPy thay vì tin vào dự đoán của LLM.',
           stack: ['Python', 'Neo4j', 'Qdrant', 'LangChain', 'SymPy', 'FastEmbed'],
           metrics: [
-            { value: '1-3 bước', label: 'Mở rộng đồ thị tiên quyết' },
-            { value: '3 tác tử', label: 'Tutor, Critic, Grader chung bảng' },
-            { value: 'Call stack', label: 'Cô lập ngữ cảnh + hoàn tác' },
+            { value: '47K LOC', label: 'Backend Python, hơn 700 bài test' },
+            { value: '3 agents', label: 'Tutor, Critic và Grader kiểm chéo' },
+            { value: '1-3 bước', label: 'Truy xuất đồ thị tiên quyết' },
           ],
           links: {
             primaryLabel: 'Dùng thử Live',
@@ -483,49 +536,49 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             secondaryUrl: LINKS.lemmaRepo,
           },
           sheet: {
-            problemTitle: 'Điểm yếu của chatbot dạy học thông thường',
+            problemTitle: 'Vì sao chatbot dạy học thường dễ sai',
             problemBody:
-              'Chatbot thường đổ ra toàn bộ lời giải tạo ảo giác đã hiểu bài, tự suy diễn sai các bước biến đổi đại số, để câu hỏi rẽ nhánh làm nhiễu bài chính và ghi các suy đoán thiếu căn cứ vào hồ sơ người học.',
-            architectureTitle: 'Kiến trúc cốt lõi',
+              'Chatbot thông thường hay đổ ra toàn bộ lời giải tạo cảm giác đã hiểu bài, tự biến đổi sai các bước đại số, mất mạch bài chính khi người học hỏi rẽ nhánh và lưu suy đoán thiếu căn cứ vào hồ sơ học tập.',
+            architectureTitle: 'Cách Lemma vận hành',
             architecturePoints: [
               {
-                title: 'Nạp tài liệu đa phương thức & Đồ thị tiên quyết',
+                title: 'Nạp tài liệu & dựng đồ thị tiên quyết',
                 detail:
-                  'Chuyển đổi tệp PDF, PPTX và DOCX thành cây mục lục được kiểm tra schema và đồ thị kiến thức tiên quyết trên Neo4j, gộp khái niệm trùng bằng vector 384 chiều kết hợp phân xử LLM theo lô.',
+                  'Phân tách tệp PDF, PPTX và DOCX thành cây mục lục kiểm tra theo schema rồi xây đồ thị kiến thức tiên quyết trên Neo4j. Các khái niệm trùng được gộp bằng embedding 384 chiều kết hợp LLM phân xử theo lô.',
               },
               {
-                title: 'Truy xuất Graph-RAG Reverse-HyDE',
+                title: 'Truy xuất Graph-RAG theo hướng Reverse HyDE',
                 detail:
-                  'Câu hỏi được đối sánh với chỉ mục câu hỏi song ngữ sinh sẵn trong Qdrant, lấy về mục tài liệu cha rồi mở rộng đồ thị con tiên quyết 1-3 bước bằng truy vấn Cypher gộp.',
+                  'Câu hỏi được đối sánh với tập câu hỏi ôn tập song ngữ lưu trong Qdrant, lấy về mục giáo trình cha rồi mở rộng đồ thị kiến thức nền 1-3 bước trên Neo4j.',
               },
               {
-                title: 'Đội tác tử Tutor, Critic, Grader trên bảng chung',
+                title: 'Ba agent Tutor, Critic, Grader trên bảng chung',
                 detail:
-                  'Tutor giảng từng nhịp kèm điểm dừng Socratic và công cụ ReAct (kiểm tra tương đương ký hiệu bằng SymPy, chẩn đoán lỗ hổng kiến thức). Critic đối chiếu bài giảng với nguồn gốc và kiến thức nền chưa học. Grader chấm từng bước gõ hoặc viết tay, chỉ ghi nhận lỗi hiểu sai khi có trích dẫn nguyên văn.',
+                  'Tutor giảng từng bước nhỏ có điểm dừng Socratic và gọi SymPy kiểm tra đại số ngay trong luồng. Critic đối chiếu bản nháp với tài liệu gốc và kiến thức nền còn thiếu. Grader chấm bài gõ hoặc viết tay và chỉ ghi nhận lỗi hiểu sai khi trích được nguyên văn câu trả lời sai.',
               },
               {
-                title: 'Hội thoại dạng Call-Stack & Graph-FSRS',
+                title: 'Ngữ cảnh hội thoại dạng Call-Stack & Graph-FSRS',
                 detail:
-                  'Câu hỏi phụ chạy trong khung ngữ cảnh cô lập và chỉ trả một câu tóm tắt về bước đang dừng; khi người học ngắt lời, lịch sử tự lùi về đúng phần đã giảng. Ôn tập khái niệm phụ thuộc sẽ lan truyền 0.35x điểm ổn định cho kiến thức nền trong FSRS-4.5.',
+                  'Câu hỏi phụ chạy trong khung ngữ cảnh tách riêng và chỉ trả về 1 câu tóm tắt cho bài chính. Khi người học ngắt lời, lịch sử tự lùi về đúng đoạn đã nghe; mỗi lần ôn tập sẽ cộng 0.35x điểm ổn định cho kiến thức nền trong FSRS-4.5.',
               },
             ],
             resultsTitle: 'Sản phẩm chạy thật & video minh họa',
             resultsSummary:
-              'Đã triển khai công khai trên Railway với cơ chế lưu trữ kép chạy được ngoại tuyến (đồ thị JSON cục bộ + Qdrant nhúng) trên nền backend Python 47K dòng mã cùng hơn 700 bài kiểm thử đơn vị và E2E.',
-            mediaCaption: 'Video quay trực tiếp phiên giảng bài thực tế trên Lemma (màu gốc).',
+              'Đã triển khai công khai trên Railway với cơ chế lưu trữ kép (đồ thị JSON cục bộ + Qdrant nhúng), giúp toàn bộ backend chạy ổn định cả khi không dùng container cơ sở dữ liệu ngoài.',
+            mediaCaption: 'Video quay trực tiếp phiên học thực tế trên Lemma (màu gốc).',
           },
         },
         {
           id: 'proven',
           name: 'Proven',
           period: 'Thg 3 2026 - Hiện tại',
-          tagline: 'Bộ máy Ngữ cảnh AST & Kiểm thử Đột biến cho Tác tử Lập trình AI',
+          tagline: 'Công cụ Rust CLI ngăn coding agent viết các bài test xanh giả',
           summary:
-            'Công cụ dòng lệnh viết bằng Rust hỗ trợ 9 ngôn ngữ, cắt gọn ngữ cảnh AST 3 bước và chạy kiểm thử đột biến sống để chặn các bài test xanh giả.',
+            'Trích xuất đúng vùng ngữ cảnh AST 3 bước trên 9 ngôn ngữ giúp coding agent đọc ít hơn 71% dòng code, sau đó tự chèn lỗi đột biến để bác bỏ các bài test chạy qua nhưng bỏ lọt lỗi thật.',
           stack: ['Rust', 'tree-sitter', 'Rayon', 'Phân tích AST', 'Mutation Testing'],
           metrics: [
-            { value: '99.4%', label: 'Lỗi đột biến bị bắt (120 repo)' },
-            { value: '-71.2%', label: 'Số dòng mã nguồn phải đọc' },
+            { value: '99.4%', label: 'Đột biến bị bắt trên 120 repo OSS' },
+            { value: '-71.2%', label: 'Giảm số dòng code agent phải đọc' },
             { value: '2.1x', label: 'Hiệu quả hơn nâng cấp Flash lên Pro' },
           ],
           links: {
@@ -535,36 +588,36 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             secondaryUrl: LINKS.provenBenchmark,
           },
           sheet: {
-            problemTitle: 'Ảo giác kiểm thử "xanh giả" của tác tử lập trình',
+            problemTitle: 'Vì sao test do AI viết vẫn xanh trên code lỗi',
             problemBody:
-              'Khi thiếu công cụ xác định, tác tử lập trình đọc trọn cả tệp mã nguồn (lãng phí hơn 70% ngữ cảnh) và viết các bài test chạy qua (exit 0) nhưng bỏ lọt lỗi biên hoặc hợp thức hóa luôn mã lỗi.',
-            architectureTitle: 'Quy trình kiểm chứng 4 tầng bằng Rust',
+              'Khi thiếu công cụ phân tích tĩnh, coding agent phải đọc toàn bộ tệp mã nguồn (lãng phí hơn 70% ngữ cảnh) và dễ viết các bài test sơ sài chạy qua (exit 0) nhưng bỏ lọt ca biên hoặc hợp thức hóa luôn bug đang có.',
+            architectureTitle: 'Quy trình kiểm chứng 4 bước bằng Rust',
             architecturePoints: [
               {
-                title: 'Khám phá đặc tả mù (Blind Spec Discovery)',
+                title: 'Đọc đặc tả trước khi xem code (Blind Spec Discovery)',
                 detail:
-                  'Trích xuất bất biến từ tài liệu, docstring, lịch sử git và các điều kiện bảo vệ ở hàm lân cận trước khi cho tác tử xem mã nguồn cài đặt, tránh chép lại lỗi làm kỳ vọng.',
+                  'Thu thập yêu cầu từ tài liệu, docstring, git log và các hàm kiểm tra lân cận trước khi cho agent xem mã cài đặt, tránh việc agent chép ngược lỗi thành kết quả mong đợi.',
               },
               {
-                title: 'Chỉ mục AST & Call-Graph 9 ngôn ngữ',
+                title: 'Chỉ mục AST & Call-Graph trên 9 ngôn ngữ',
                 detail:
-                  'Lập chỉ mục Python, Rust, Go, TypeScript, JavaScript, C, C++, Java và C# bằng tree-sitter và Rayon, chỉ trả về lân cận 3 bước với tỷ lệ nén ngữ cảnh 99.4%-99.99% trên monorepo.',
+                  'Dùng tree-sitter và Rayon cho Python, Rust, Go, TypeScript, JavaScript, C, C++, Java và C#, chỉ trả về các hàm liên quan trong 3 bước và nén ngữ cảnh monorepo từ 99.4% đến 99.99%.',
               },
               {
-                title: 'Cổng kiểm thử đột biến AST sống theo cơ chế RAII',
+                title: 'Cổng Mutation Testing trực tiếp an toàn bằng RAII',
                 detail:
-                  'Chèn đột biến toán tử trực tiếp trên đĩa, chạy bộ test gốc của dự án, trả các đột biến sống sót về cho tác tử sửa và tự động khôi phục tệp an toàn nhờ Rust RAII.',
+                  'Tự tạo lỗi đột biến toán tử ngay trên đĩa, chạy bộ test gốc của dự án, gửi các lỗi sống sót về cho agent vá và tự động hoàn nguyên mã nguồn nhờ cơ chế RAII của Rust.',
               },
               {
-                title: 'Bộ nhớ quy tắc lỗi liên dự án',
+                title: 'Bộ nhớ quy tắc lỗi tái sử dụng liên dự án',
                 detail:
-                  'Chưng cất các mẫu đột biến sống sót lặp lại thành các quy tắc ngắn (<80 token) có thể tái sử dụng chéo giữa các ngôn ngữ và kho mã nguồn.',
+                  'Rút gọn các lỗi thường bị bỏ sót thành các quy tắc ngắn (<80 token) để tái sử dụng chéo giữa nhiều ngôn ngữ và repo khác nhau.',
               },
             ],
-            resultsTitle: 'Kết quả thực nghiệm (120 repo mã nguồn mở + 36 repo cấy lỗi)',
+            resultsTitle: 'Thực nghiệm trên 120 repo OSS và 36 repo cấy lỗi thật',
             resultsSummary:
-              'Trên 120 kho mã nguồn mở (831 đột biến AST, mốc cơ sở 100% test chạy qua), Gemini Flash dùng kèm Proven vượt qua cả Gemini Pro chạy độc lập trong khi đọc ít hơn 71.2% số dòng mã. Trên 36 repo cấy lỗi thật, Flash + Proven bắt trọn 36/36 lỗi với tỷ lệ xanh giả 0%.',
-            tableHeaders: ['Cấu hình đánh giá', 'Đột biến bị bắt', 'Repo đạt 100%', 'Dòng mã đọc'],
+              'Trên 120 repo mã nguồn mở (831 đột biến AST, mốc cơ sở 100% test chạy qua), Gemini Flash dùng kèm Proven vượt qua cả Gemini Pro chạy độc lập trong khi đọc ít hơn 71.2% số dòng code. Trên 36 repo cấy lỗi thật, Flash + Proven bắt trọn 36/36 lỗi với 0% test xanh giả.',
+            tableHeaders: ['Cấu hình đánh giá', 'Đột biến bị bắt', 'Repo đạt 100%', 'Dòng code đọc'],
             tableRows: [
               { config: 'Gemini Pro thuần (120 repo)', col1: '93.14% (774/831)', col2: '76.7% (92/120)', col3: '51,632' },
               { config: 'Gemini Flash + Proven (120 repo)', col1: '99.40% (826/831)', col2: '96.7% (116/120)', col3: '14,851 (-71.2%)', highlight: true },
@@ -579,14 +632,14 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'cata',
           name: 'CATA',
           period: 'Thg 4 2026 - Thg 6 2026',
-          tagline: 'Mô hình Thị giác - Ngôn ngữ Tích hợp Tô-pô cho Hỏi đáp Y khoa',
+          tagline: 'Mô hình thị giác - ngôn ngữ y khoa tích hợp đặc trưng tô-pô cho ảnh nội soi',
           summary:
-            'Bổ sung đặc trưng đồng điều bền vững bậc mảng (cubical TDA) vào đặc trưng thị giác và bộ chuyển tiếp bộ giải mã Qwen2.5-3B để khắc phục lỗi đếm và hình dạng trên ảnh nội soi.',
+            'Đưa đặc trưng hình học tô-pô cục bộ (GUDHI) vào nhánh ảnh ViT và 8 tầng decoder cuối của Qwen2.5-3B (QLoRA), giảm rõ rệt lỗi đếm polyp và nhận diện hình dạng tổn thương nội soi.',
           stack: ['PyTorch', 'Qwen2.5-3B', 'QLoRA', 'ViT/timm', 'GUDHI (TDA)'],
           metrics: [
             { value: 'Top 2', label: 'MediaEval 2026 Task 2' },
-            { value: '0.472', label: 'BLEU (15,955 mẫu kiểm thử)' },
-            { value: '8.47/10', label: 'Chấm điểm tập ẩn (3,768 mẫu)' },
+            { value: '0.472', label: 'BLEU trên 15,955 mẫu test' },
+            { value: '8.47/10', label: 'Điểm giám khảo trên 3,768 mẫu ẩn' },
           ],
           links: {
             primaryLabel: 'Đọc bài báo (PDF)',
@@ -594,52 +647,59 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             statusNote: 'Mã nguồn nghiên cứu · Cung cấp theo yêu cầu',
           },
           sheet: {
-            problemTitle: 'Điểm mù không gian và đếm số lượng của VLM y khoa',
+            problemTitle: 'Lỗi đếm số lượng và hình dạng ở VLM y khoa',
             problemBody:
-              'Các mô hình thị giác - ngôn ngữ sinh văn bản thường diễn đạt trôi chảy nhưng dễ đếm sai số polyp, nhầm ranh giới tổn thương hoặc bỏ sót hình dạng dụng cụ trên ảnh nội soi tiêu hóa.',
-            architectureTitle: 'Thích nghi Tô-pô Nhận thức Lâm sàng (CATA)',
+              'Các mô hình VLM sinh câu trả lời y khoa thường viết khá trôi chảy nhưng lại dễ đếm nhầm số lượng polyp, nhận sai đường viền tổn thương hoặc nhầm lẫn dụng cụ trên ảnh nội soi tiêu hóa.',
+            architectureTitle: 'Kiến trúc CATA (Clinical-Aware Topological Adaptation)',
             architecturePoints: [
               {
-                title: 'Đồng điều bền vững khối lập phương theo mảng ảnh',
+                title: 'Đặc trưng tô-pô cục bộ trên từng vùng ảnh (GUDHI)',
                 detail:
-                  'Tính toán bộ mô tả tô-pô cục bộ trên các mảng ảnh nội soi bằng GUDHI, nắm bắt thành phần liên thông và vòng kín bền vững trước biến đổi ánh sáng và góc máy.',
+                  'Tính toán đặc trưng tô-pô dạng khối (cubical persistent homology) trên các mảng ảnh nội soi để giữ lại cấu trúc thành phần liên thông và vòng kín bền vững trước thay đổi ánh sáng, góc chụp.',
               },
               {
-                title: 'Khối hợp nhất Visual TDA có cổng (Gated Fusion)',
+                title: 'Khối Gated Visual TDA Fusion',
                 detail:
-                  'Lớp hợp nhất thặng dư có cổng trộn trực tiếp đặc trưng tô-pô theo mảng vào các token thị giác từ bộ mã hóa ViT/timm đóng băng trước khi chiếu sang không gian ngôn ngữ.',
+                  'Dùng lớp hợp nhất thặng dư có cổng để trộn trực tiếp vector tô-pô vào các visual token từ bộ mã hóa ViT/timm đóng băng trước khi đưa vào mô hình ngôn ngữ.',
               },
               {
-                title: 'Bộ chuyển tiếp Gated TDA ở 8 tầng cuối + QLoRA',
+                title: 'Gated TDA Adapter ở 8 tầng decoder cuối + QLoRA',
                 detail:
-                  'Tinh chỉnh Qwen2.5-3B-Instruct bằng QLoRA (r = 16, alpha = 32), đồng thời điều kiện hóa 8 tầng giải mã cuối cùng qua Gated TDA Adapter nút cổ chai (chiều 32).',
+                  'Fine-tune Qwen2.5-3B-Instruct bằng QLoRA (r = 16, alpha = 32), đồng thời điều kiện hóa 8 tầng decoder cuối qua Gated TDA Adapter kích thước nút cổ chai 32.',
               },
             ],
-            resultsTitle: 'Nghiên cứu cắt bỏ (Ablation) & Đánh giá MediaEval 2026',
+            resultsTitle: 'Thử nghiệm tách thành phần (Ablation) & Kết quả MediaEval 2026',
             resultsSummary:
-              'Trong thử nghiệm cắt bỏ trên Kvasir-VQA-x1, đặc trưng tô-pô nâng BLEU từ 0.354 lên 0.451. Mô hình hoàn chỉnh đạt BLEU 0.472 và ROUGE-L 0.687 trên 15,955 mẫu, đạt 8.47/10 tổng thể (9.84 độ rõ ràng) từ giám khảo Qwen3.6-27B trên 3,768 mẫu tập ẩn và 9.21 độ chính xác thực tế ở Task 2.',
+              'Trong thử nghiệm ablation trên Kvasir-VQA-x1, đặc trưng tô-pô nâng BLEU từ 0.354 lên 0.451. Mô hình hoàn chỉnh đạt BLEU 0.472 và ROUGE-L 0.687 trên 15,955 mẫu test, đạt 8.47/10 tổng thể (9.84 độ rõ ràng) từ giám khảo Qwen3.6-27B trên 3,768 mẫu tập ẩn và 9.21 độ chính xác thực tế ở Task 2.',
             tableHeaders: ['Biến thể mô hình', 'BLEU', 'ROUGE-L', 'METEOR'],
             tableRows: [
-              { config: 'Mô hình cơ sở chỉ dùng ảnh (Qwen2.5-3B QLoRA)', col1: '0.354', col2: '0.570', col3: '0.586' },
-              { config: '+ Hợp nhất Visual TDA', col1: '0.373', col2: '0.604', col3: '0.619' },
+              { config: 'Baseline chỉ dùng ảnh (Qwen2.5-3B QLoRA)', col1: '0.354', col2: '0.570', col3: '0.586' },
+              { config: '+ Visual TDA Fusion', col1: '0.373', col2: '0.604', col3: '0.619' },
               { config: '+ Visual TDA + Gated TDA Adapter', col1: '0.451', col2: '0.677', col3: '0.687' },
-              { config: 'CATA hoàn chỉnh (15,955 mẫu kiểm thử)', col1: '0.472', col2: '0.687', col3: '0.692', highlight: true },
+              { config: 'CATA hoàn chỉnh (15,955 mẫu test)', col1: '0.472', col2: '0.687', col3: '0.692', highlight: true },
             ],
-            mediaCaption: 'Ví dụ định tính ảnh nội soi tiêu hóa và bản đồ nhiệt tô-pô của CATA (màu y khoa gốc).',
+            mediaCaption: 'Các mẫu ảnh nội soi tiêu hóa và bản đồ nhiệt tô-pô của CATA (màu y khoa gốc).',
           },
         },
       ],
     },
     openSource: {
-      heading: 'Công cụ mã nguồn mở khác',
+      heading: 'Công cụ mã nguồn mở',
+      subtitle:
+        'Các công cụ nhỏ gọn tôi xây dựng để xử lý những bất tiện lặp đi lặp lại khi chạy thí nghiệm ML và làm việc cùng coding agent.',
       copyCmd: 'Sao chép lệnh cài',
       copied: 'Đã chép',
       items: [
         {
           name: 'Runprint (qr)',
-          kind: 'Gói PyPI · v0.1.14',
+          kind: 'Python CLI & SDK · PyPI v0.1.14 · 129 tests',
           summary:
-            'Trình theo dõi thí nghiệm và tái lập mô hình ML chạy hoàn toàn cục bộ, tự động lưu bản vá git, cấu hình phần cứng và chỉ số vào thư mục .qr.',
+            'Công cụ quản lý và tái lập thí nghiệm ML chạy hoàn toàn cục bộ: bọc trực tiếp lệnh train (qr run -- python train.py) hoặc gọi qua Python SDK mà không cần tài khoản cloud hay Docker.',
+          highlights: [
+            'Tự động lưu mã commit, cả các sửa đổi chưa commit (git.diff), danh sách thư viện theo AST, pip-freeze và thông số GPU/CPU vào kho SQLite trong thư mục .qr/.',
+            'Quét log phát hiện lỗi CUDA ngầm hoặc tràn bộ nhớ (OOM) bị nuốt trong khối try/except, chặn tình trạng script báo hoàn tất giả (exit 0).',
+            'Tái chạy chính xác thí nghiệm cũ bằng một lệnh (qr rerun <id> --reproduce) trên Git worktree cô lập, kèm giao diện web cục bộ (qr ui) để so sánh chéo các lần chạy.',
+          ],
           installCmd: 'pip install runprint',
           links: [
             { label: 'PyPI', url: LINKS.runprintPypi },
@@ -648,9 +708,14 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         },
         {
           name: 'M-YAGNI',
-          kind: 'Kỹ năng cho Tác tử Lập trình',
+          kind: 'Coding Agent Skill · 6 Quy tắc',
           summary:
-            'Bộ quy tắc kỹ thuật có thể cài đặt giúp cân bằng giữa sự tối giản thực dụng với ranh giới kiến trúc sạch và dễ tái cấu trúc.',
+            'Bộ quy tắc kỹ thuật cài trực tiếp cho các coding agent (Claude Code, Cursor, Codex, Antigravity), ngăn LLM đẻ thêm tầng trừu tượng thừa và các lớp bọc dự phòng không ai dùng.',
+          highlights: [
+            'Áp dụng Concrete First và Quy tắc số 3 (Rule of Three): ưu tiên viết thẳng, chỉ tách hàm/lớp dùng chung khi mẫu lặp lại từ 3 nơi trở lên.',
+            'Chỉ đặt ranh giới mỏng quanh các kết nối ngoài (database, API, framework), giữ luồng xử lý nghiệp vụ phẳng và dễ đọc.',
+            'Chỉ viết test kiểm tra hợp đồng dữ liệu và ca biên có thật ở hiện tại, cấm viết cờ cấu hình hay nhánh code cho tính năng giả định tương lai.',
+          ],
           installCmd: 'npx skills add ltcd0475/m-yagni --skill m-yagni',
           links: [{ label: 'GitHub', url: LINKS.myagniRepo }],
         },
@@ -675,12 +740,12 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       skillsHeading: 'Trọng tâm kỹ thuật',
       skillGroups: [
         { label: 'Ngôn ngữ', items: 'Python, Rust, SQL / Cypher' },
-        { label: 'Học máy & Đa phương thức', items: 'PyTorch, Mô hình Thị giác - Ngôn ngữ (VLM), QLoRA, Phân tích Dữ liệu Tô-pô' },
-        { label: 'Hệ thống LLM & Dữ liệu', items: 'Graph-RAG, Hệ thống Đa tác tử, Neo4j, Qdrant, SymPy, Docker' },
+        { label: 'Học máy & Đa phương thức', items: 'PyTorch, Vision-Language Models (VLM), QLoRA, Topological Data Analysis' },
+        { label: 'Hệ thống LLM & Dữ liệu', items: 'Graph-RAG, Multi-Agent Systems, Neo4j, Qdrant, SymPy, Docker' },
       ],
       contactHeading: 'Liên hệ',
       contactNote:
-        'Sẵn sàng trao đổi cho các vị trí Kỹ sư AI / Nghiên cứu Ứng dụng (Intern, Fresher, Junior) và hợp tác nghiên cứu.',
+        'Sẵn sàng trao đổi cho các vị trí AI Engineer / Applied Research (Intern, Fresher, Junior) và các dự án hợp tác nghiên cứu.',
       copyEmail: 'Sao chép email',
       copiedEmail: 'Đã chép',
       downloadCv: 'Tải CV (PDF)',

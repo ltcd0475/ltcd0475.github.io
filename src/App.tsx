@@ -6,6 +6,7 @@ import {
 } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { PerspectiveSection } from './components/PerspectiveSection';
 import { SelectedWork } from './components/SelectedWork';
 import { OpenSourceRow } from './components/OpenSourceRow';
 import { PublicationsSection } from './components/PublicationsSection';
@@ -115,6 +116,7 @@ export default function App() {
 
       <main>
         <Hero copy={copy.hero} onOpenProject={handleOpenProject} />
+        <PerspectiveSection copy={copy.perspective} />
         <SelectedWork
           lang={lang}
           copy={copy.work}
