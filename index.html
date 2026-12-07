@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" id="color-scheme-meta" />
+    <title>Nguyen Minh Quang | AI Engineer &amp; Applied Researcher</title>
+    <meta
+      name="description"
+      content="Portfolio of Nguyen Minh Quang: Verified AI Systems, Multimodal Models, Graph-RAG Agents, and Rust Developer Tooling."
+    />
+    <link rel="canonical" href="https://ltcd0475.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ltcd0475.github.io/" />
+    <meta property="og:title" content="Nguyen Minh Quang | AI Engineer &amp; Applied Researcher" />
+    <meta
+      property="og:description"
+      content="Verified AI systems grounded in math and structure: Lemma (Graph-RAG &amp; SymPy), Proven (Rust AST Mutation Engine), and CATA (Top 2 MediaEval 2026)."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('nmq-theme');
+          var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.getElementById('color-scheme-meta');
+          if (meta) meta.setAttribute('content', theme);
+
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = params.get('lang');
+          var savedLang = localStorage.getItem('nmq-lang');
+          var lang = urlLang === 'vi' || urlLang === 'en' ? urlLang : (savedLang === 'vi' || savedLang === 'en' ? savedLang : 'en');
+          document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

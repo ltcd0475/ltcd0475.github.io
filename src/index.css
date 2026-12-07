@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme inline {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+}
+
+/* ==========================================================================
+   Monochrome Design Tokens (Paper Light default + Ink Dark override)
+   Edit theme palette or font families here.
+   ========================================================================== */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FAFAFA;
+  --surface: #F3F3F5;
+  --surface-elevated: #FFFFFF;
+  --fg: #0A0A0B;
+  --fg-secondary: #4A4A52;
+  --fg-muted: #686873;
+  --border: #E4E4E7;
+  --border-strong: #C8C8D0;
+  --primary: #0A0A0B;
+  --primary-fg: #FAFAFA;
+  --glass-bg: rgb(250 250 250 / 0.8);
+  --glass-border: rgb(10 10 11 / 0.08);
+  --backdrop-scrim: rgb(10 10 11 / 0.42);
+  --sheet-shadow: -24px 0 64px rgb(10 10 11 / 0.14);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0A0B;
+  --surface: #131316;
+  --surface-elevated: #1A1A1F;
+  --fg: #F4F4F5;
+  --fg-secondary: #B0B0BA;
+  --fg-muted: #8E8E99;
+  --border: #232329;
+  --border-strong: #383842;
+  --primary: #F4F4F5;
+  --primary-fg: #0A0A0B;
+  --glass-bg: rgb(10 10 11 / 0.78);
+  --glass-border: rgb(244 244 245 / 0.12);
+  --backdrop-scrim: rgb(0 0 0 / 0.66);
+  --sheet-shadow: -24px 0 64px rgb(0 0 0 / 0.56);
+}
+
+/* Reflect meta[name="color-scheme"] override per Modern Web Guidance */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ==========================================================================
+   Base Typography & Bilingual Vietnamese Discipline
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  text-align: start;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+/* Fluid display typography (max <= 2.5x min for WCAG 1.4.4 200% zoom) */
+.display-hero {
+  font-size: clamp(2rem, 1.3rem + 2.35vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.display-section {
+  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.display-project {
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.prose-copy {
+  max-width: 62ch;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* Vietnamese diacritic clearance: wider leading, 55ch measure, no tight tracking on medium headings */
+html[lang="vi"] .prose-copy {
+  max-width: 55ch;
+  line-height: 1.72;
+}
+
+html[lang="vi"] .display-hero {
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+html[lang="vi"] .display-section {
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+}
+
+html[lang="vi"] .display-project {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Floating Navigation Translucent Material (Web Glass Approximation)
+   Only used on floating navigation chrome, never on content cards.
+   ========================================================================== */
+.nav-glass {
+  background-color: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-glass {
+    background-color: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ==========================================================================
+   Authentic Media Monochrome-at-Rest -> Full Color on Hover / Play / Sheet
+   ========================================================================== */
+.media-mono-stage {
+  filter: grayscale(100%) contrast(1.04);
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.media-mono-stage:hover,
+.media-mono-stage[data-color-active="true"] {
+  filter: grayscale(0%) contrast(1);
+}
+
+/* ==========================================================================
+   Interactive Button & Focus Discipline
+   ========================================================================== */
+button,
+a {
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.btn-tactile {
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Native <dialog> Slide-Over Case Study Sheet (Modern Web Guidance)
+   Never set display unconditionally on dialog; scope layout to dialog[open].
+   Never lock html/body overflow; contain scroll on dialog and ::backdrop.
+   ========================================================================== */
+dialog.case-sheet {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(820px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: none;
+  border-left: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--sheet-shadow);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-sheet {
+    transform: translateX(28px);
+  }
+}
+
+dialog.case-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.case-sheet:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.case-sheet::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.case-sheet[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(28px);
+    }
+  }
+
+  &::backdrop {
+    background-color: var(--backdrop-scrim);
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  dialog.case-sheet,
+  dialog.case-sheet::backdrop {
+    transition-duration: 0.1s;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
