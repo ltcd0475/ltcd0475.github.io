@@ -124,7 +124,10 @@ export default function App() {
           onOpenProject={handleOpenProject}
         />
         <OpenSourceRow copy={copy.openSource} />
-        <ProjectIndexSection copy={copy.projectIndex} />
+        <ProjectIndexSection
+          copy={copy.projectIndex}
+          onOpenProject={handleOpenProject}
+        />
         <PublicationsSection copy={copy.publications} />
       </main>
 

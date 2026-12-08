@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import {
   LINKS,
   type PortfolioCopy,
   type ProjectCategory,
   type ProjectCategoryTab,
   type ProjectFilterTab,
+  type ProjectId,
   type ProjectLifecycleStatus,
 } from '../data/portfolioData';
 
 interface ProjectIndexSectionProps {
   copy: PortfolioCopy['projectIndex'];
+  onOpenProject: (id: ProjectId) => void;
 }
 
 const STATUS_STYLE: Record<
@@ -31,7 +33,10 @@ const STATUS_STYLE: Record<
   },
 };
 
-export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
+export function ProjectIndexSection({
+  copy,
+  onOpenProject,
+}: ProjectIndexSectionProps) {
   const [activeTab, setActiveTab] = useState<ProjectFilterTab>('all');
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryTab>('all');
 
@@ -195,8 +200,14 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
                     {item.name}
                   </h3>
 
-                  {/* Dedicated side-by-side status + category badge row */}
+                  {/* Dedicated side-by-side status, category, and optional featured pills */}
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    {item.featuredId && (
+                      <span className="inline-flex items-center rounded-full border border-border-strong bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] font-medium leading-tight text-fg shrink-0">
+                        {copy.featuredLabel}
+                      </span>
+                    )}
+
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] leading-tight shrink-0 ${style.pill}`}
                     >
@@ -244,16 +255,31 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
                   <p className="font-mono text-xs md:text-[13px] font-medium text-fg tabular-nums">
                     {item.evidence}
                   </p>
-                  {item.linkUrl && item.linkLabel ? (
-                    <a
-                      href={item.linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-fg-secondary hover:text-fg transition-colors py-1"
-                    >
-                      <span>{item.linkLabel}</span>
-                      <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
-                    </a>
+                  {(item.featuredId || (item.links && item.links.length > 0)) ? (
+                    <div className="flex flex-wrap items-center sm:justify-end gap-x-4 gap-y-1">
+                      {item.featuredId && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenProject(item.featuredId!)}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-fg hover:opacity-80 transition-opacity cursor-pointer py-1"
+                        >
+                          <span>{copy.openCaseStudyLabel}</span>
+                          <ArrowRight size={14} weight="regular" aria-hidden="true" />
+                        </button>
+                      )}
+                      {item.links?.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-sm text-fg-secondary hover:text-fg transition-colors py-1"
+                        >
+                          <span>{link.label}</span>
+                          <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
                   ) : item.repoNote ? (
                     <p className="font-mono text-xs text-fg-muted">
                       {item.repoNote}

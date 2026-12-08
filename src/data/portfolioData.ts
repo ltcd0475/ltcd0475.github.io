@@ -7,14 +7,14 @@ export type ProjectCategoryTab = 'all' | ProjectCategory;
 
 export interface ProjectIndexItem {
   id: string;
+  featuredId?: ProjectId;
   name: string;
   status: ProjectLifecycleStatus;
   categories: ProjectCategory[];
   stack: string;
   summary: string;
   evidence: string;
-  linkLabel?: string;
-  linkUrl?: string;
+  links?: { label: string; url: string }[];
   repoNote?: string;
 }
 
@@ -121,6 +121,8 @@ export interface PortfolioCopy {
     categoryTabs: { id: ProjectCategoryTab; label: string }[];
     statusLabels: Record<ProjectLifecycleStatus, string>;
     categoryLabels: Record<ProjectCategory, string>;
+    featuredLabel: string;
+    openCaseStudyLabel: string;
     collabNote: string;
     collabAction: string;
     items: ProjectIndexItem[];
@@ -477,10 +479,51 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         game: 'Game',
         ml: 'ML',
       },
+      featuredLabel: 'Featured',
+      openCaseStudyLabel: 'Architecture',
       collabNote:
         'Working on a related problem in medical VLMs, agent verification, or 3D spatial systems? Always happy to exchange ideas or collaborate.',
       collabAction: 'Reach out to collaborate',
       items: [
+        {
+          id: 'lemma',
+          featuredId: 'lemma',
+          name: 'Lemma',
+          status: 'completed',
+          categories: ['agentic'],
+          stack: 'Python · FastAPI · React 19 / TS · Neo4j · Qdrant · SymPy',
+          summary:
+            '1-on-1 Socratic AI tutor grounded in Neo4j prerequisite graphs with zero-token struggle detection, a 67-op reversible live board, SymPy AST grading, and an anti-ghostwriting Project Studio.',
+          evidence: '129K LOC · 460+ tests · 67 UI ops',
+          links: [
+            { label: 'Live app', url: LINKS.lemmaLive },
+            { label: 'GitHub', url: LINKS.lemmaRepo },
+          ],
+        },
+        {
+          id: 'proven',
+          featuredId: 'proven',
+          name: 'Proven',
+          status: 'completed',
+          categories: ['agentic'],
+          stack: 'Rust · tree-sitter · MCP Server · Rayon · Mutation Testing',
+          summary:
+            'Rust CLI, stdio MCP server, and agent lifecycle hooks combining 9-language 3-hop AST context slicing (-71.2% lines read), sub-50ms static guards, and live RAII mutation checks to eliminate false-green tests.',
+          evidence: '99.4% mutants killed · 120 OSS repos',
+          links: [{ label: 'GitHub', url: LINKS.provenRepo }],
+        },
+        {
+          id: 'cata',
+          featuredId: 'cata',
+          name: 'CATA',
+          status: 'completed',
+          categories: ['vlm'],
+          stack: 'PyTorch · Qwen2.5-3B · QLoRA · ViT/timm · GUDHI (TDA)',
+          summary:
+            'Clinical-aware topological conditioning for generative gastrointestinal endoscopy VQA, fusing patch-level topological descriptors into ViT tokens and the final 8 decoder layers to cut counting and lesion-shape errors.',
+          evidence: 'MediaEval 2026 Top 2 · BLEU 0.472',
+          links: [{ label: 'Paper (PDF)', url: LINKS.cataPaper }],
+        },
         {
           id: 'ielts-studio',
           name: 'IELTS Agentic Writing Studio',
@@ -501,8 +544,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           summary:
             'Multi-agent software harness built on Proven that splits execution across four role-isolated seats (Architect, Implementer, Blind Verifier, Release Gate) with automated preflight checks and tool-call guards for smaller models.',
           evidence: '3K LOC · 18 automated tests',
-          linkLabel: 'GitHub',
-          linkUrl: LINKS.darkFactoryBandRepo,
+          links: [{ label: 'GitHub', url: LINKS.darkFactoryBandRepo }],
         },
         {
           id: 'dental-vlm',
@@ -921,10 +963,51 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         game: 'Game',
         ml: 'ML',
       },
+      featuredLabel: 'Tiêu biểu',
+      openCaseStudyLabel: 'Kiến trúc',
       collabNote:
         'Bạn đang giải bài toán tương tự về VLM y khoa, kiểm chứng agent hay hệ thống hình học 3D? Rất sẵn lòng trao đổi chuyên môn hoặc hợp tác cùng làm.',
       collabAction: 'Liên hệ hợp tác',
       items: [
+        {
+          id: 'lemma',
+          featuredId: 'lemma',
+          name: 'Lemma',
+          status: 'completed',
+          categories: ['agentic'],
+          stack: 'Python · FastAPI · React 19 / TS · Neo4j · Qdrant · SymPy',
+          summary:
+            'Gia sư AI 1-kèm-1 trên đồ thị tiên quyết Neo4j với cơ chế nhận biết bí bài 0-token, bảng tương tác 67 thao tác hoàn tác, chấm toán bằng hộp cát SymPy AST và Project Studio chống làm hộ bài.',
+          evidence: '129K LOC · 460+ bài test · 67 UI ops',
+          links: [
+            { label: 'Live', url: LINKS.lemmaLive },
+            { label: 'GitHub', url: LINKS.lemmaRepo },
+          ],
+        },
+        {
+          id: 'proven',
+          featuredId: 'proven',
+          name: 'Proven',
+          status: 'completed',
+          categories: ['agentic'],
+          stack: 'Rust · tree-sitter · MCP Server · Rayon · Mutation Testing',
+          summary:
+            'Rust CLI, stdio MCP server và lifecycle hook kết hợp cắt lát AST 3 bước trên 9 ngôn ngữ (giảm 71.2% dòng code đọc), kiểm tra tĩnh dưới 50ms và đột biến code an toàn qua RAII để chặn test xanh giả.',
+          evidence: 'Bắt 99.4% đột biến · 120 repo OSS',
+          links: [{ label: 'GitHub', url: LINKS.provenRepo }],
+        },
+        {
+          id: 'cata',
+          featuredId: 'cata',
+          name: 'CATA',
+          status: 'completed',
+          categories: ['vlm'],
+          stack: 'PyTorch · Qwen2.5-3B · QLoRA · ViT/timm · GUDHI (TDA)',
+          summary:
+            'Tích hợp đặc trưng tô-pô cục bộ vào token ảnh ViT và 8 tầng decoder cuối của Qwen2.5-3B (QLoRA) cho VQA nội soi tiêu hóa, giảm rõ rệt lỗi đếm số lượng polyp và nhận diện hình dạng tổn thương.',
+          evidence: 'MediaEval 2026 Top 2 · BLEU 0.472',
+          links: [{ label: 'Bài báo (PDF)', url: LINKS.cataPaper }],
+        },
         {
           id: 'ielts-studio',
           name: 'IELTS Agentic Writing Studio',
@@ -945,8 +1028,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           summary:
             'Khung điều phối phát triển phần mềm đa tác tử xây trên Proven, tách biệt quyền hạn qua 4 ghế độc lập (Architect, Implementer, Blind Verifier, Release Gate) kèm cổng kiểm định tự động cho mô hình nhỏ.',
           evidence: '3K LOC · 18 bài test tự động',
-          linkLabel: 'GitHub',
-          linkUrl: LINKS.darkFactoryBandRepo,
+          links: [{ label: 'GitHub', url: LINKS.darkFactoryBandRepo }],
         },
         {
           id: 'dental-vlm',
