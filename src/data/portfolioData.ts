@@ -2,11 +2,14 @@ export type Lang = 'en' | 'vi';
 export type ProjectId = 'lemma' | 'proven' | 'cata';
 export type ProjectLifecycleStatus = 'completed' | 'in_progress' | 'planned';
 export type ProjectFilterTab = 'all' | ProjectLifecycleStatus;
+export type ProjectCategory = 'vlm' | 'agentic' | 'game' | 'ml';
+export type ProjectCategoryTab = 'all' | ProjectCategory;
 
 export interface ProjectIndexItem {
   id: string;
   name: string;
   status: ProjectLifecycleStatus;
+  categories: ProjectCategory[];
   stack: string;
   summary: string;
   evidence: string;
@@ -113,8 +116,11 @@ export interface PortfolioCopy {
     heading: string;
     subtitle: string;
     filterAriaLabel: string;
+    categoryFilterAriaLabel: string;
     tabs: { id: ProjectFilterTab; label: string }[];
+    categoryTabs: { id: ProjectCategoryTab; label: string }[];
     statusLabels: Record<ProjectLifecycleStatus, string>;
+    categoryLabels: Record<ProjectCategory, string>;
     collabNote: string;
     collabAction: string;
     items: ProjectIndexItem[];
@@ -446,16 +452,30 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       subtitle:
         'Shipped engineering systems, active research threads, and upcoming investigations. Several active tracks are open to research or engineering collaboration.',
       filterAriaLabel: 'Filter projects by status',
+      categoryFilterAriaLabel: 'Filter projects by category',
       tabs: [
         { id: 'all', label: 'All' },
         { id: 'completed', label: 'Completed' },
         { id: 'in_progress', label: 'In Progress' },
         { id: 'planned', label: 'Planned' },
       ],
+      categoryTabs: [
+        { id: 'all', label: 'All types' },
+        { id: 'vlm', label: 'VLM' },
+        { id: 'agentic', label: 'Agentic AI' },
+        { id: 'game', label: 'Game' },
+        { id: 'ml', label: 'ML' },
+      ],
       statusLabels: {
         completed: 'Completed',
         in_progress: 'In Progress',
         planned: 'Planned',
+      },
+      categoryLabels: {
+        vlm: 'VLM',
+        agentic: 'Agentic AI',
+        game: 'Game',
+        ml: 'ML',
       },
       collabNote:
         'Working on a related problem in medical VLMs, agent verification, or 3D spatial systems? Always happy to exchange ideas or collaborate.',
@@ -465,6 +485,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'ielts-studio',
           name: 'IELTS Agentic Writing Studio',
           status: 'completed',
+          categories: ['agentic'],
           stack: 'Python · FastAPI · Vision OCR · SQLite · SSE',
           summary:
             'Six-stage IELTS Writing evaluator that pairs an arithmetic and spatial chart checker across 340 prompts (stopping models from inventing numbers) with blind rewrite verification and 19-skill longitudinal tracking.',
@@ -475,6 +496,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'dark-factory-band',
           name: 'Dark Factory BAND Harness',
           status: 'completed',
+          categories: ['agentic'],
           stack: 'Python · Proven MCP · Multi-Agent CLI · Docker',
           summary:
             'Multi-agent software harness built on Proven that splits execution across four role-isolated seats (Architect, Implementer, Blind Verifier, Release Gate) with automated preflight checks and tool-call guards for smaller models.',
@@ -486,6 +508,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'dental-vlm',
           name: 'Multi-View Dental Diagnosis VLM',
           status: 'in_progress',
+          categories: ['vlm'],
           stack: 'PyTorch · Vision-Language Models · Clinical Imaging',
           summary:
             'Real clinical exams mix unlabelled intraoral photos, panoramic X-rays, and bilingual notes where dominant textbook priors drown out rare pathologies. Lifted patient-disjoint macro-F1 from 60.9% to 82.6% across 264 controlled GPU runs.',
@@ -494,18 +517,20 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         },
         {
           id: 'puppeteer-lab',
-          name: 'The Puppeteer & GOD AI Lab',
+          name: 'The Puppeteer',
           status: 'in_progress',
-          stack: 'Python · FastAPI · Local LLMs · Simulation Workbench',
+          categories: ['game', 'agentic'],
+          stack: 'Python · FastAPI · Local LLMs · Agent Simulation',
           summary:
             'Can 24 local-LLM agents inhabit a multi-day town where nobody knows more than what they personally witnessed and rumors mutate across hops? Engine and live web workbench enforce strict epistemic firewalls while cutting prompt tokens by 62%.',
           evidence: '33K LOC · 478 tests · -62% tokens',
-          repoNote: 'v0.1 Workbench · Open to Agent & Game Collab',
+          repoNote: 'v0.1 Engine · Open to Agent & Game Collab',
         },
         {
           id: 'medvlm-synthesis',
           name: 'Million-Scale Medical VLM Synthesis & CATA Next',
           status: 'in_progress',
+          categories: ['vlm'],
           stack: 'Python · PyTorch · Literature Mining · Med-VQA',
           summary:
             'Fluent medical VLMs still miscount lesions and misread boundaries. Built an automated PRISMA-2020 screening pipeline across 1.09M scholarly records (21 databases) to map structural blind spots, alongside zero-leakage VQA generalization benchmarks.',
@@ -516,6 +541,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'morpho-decay',
           name: 'Morpho-Decay',
           status: 'in_progress',
+          categories: ['game'],
           stack: 'TypeScript · Three.js · Unity 6 · Custom Shaders',
           summary:
             'What if 3D spatial geometry itself acted as the combat and movement language? Exploring procedural polyhedral arenas, high-speed spatial motion, and custom HLSL/GLSL shaders across playable WebGL and Unity 6 vertical slices.',
@@ -526,6 +552,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'slm-context-compression',
           name: 'Long-Context Compression for Sub-3B Multimodal Models',
           status: 'planned',
+          categories: ['ml'],
           stack: 'Compact Multimodal Models (0.5B-3B) · Memory & Efficiency',
           summary:
             'Naive context compression on small models quietly spikes prefill FLOPs and hurts multi-step reasoning. Following a quantitative audit of 82 papers, preparing a proof-of-concept for low-overhead long-horizon memory under tight GPU budgets.',
@@ -536,6 +563,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'visual-structural-probe',
           name: 'Structural Fidelity Probes for Pretrained Vision Encoders',
           status: 'planned',
+          categories: ['vlm', 'ml'],
           stack: 'Vision Backbones · Spatial & Counting Benchmarks',
           summary:
             'When a vision-language model miscounts objects or loses thin boundaries, did the visual encoder drop the structure early or did language alignment overwrite it? Designing controlled probes to separate true visual geometry from language priors.',
@@ -546,6 +574,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'adaptive-tutor-planner',
           name: 'Real-Time Learner State & Pacing Planner',
           status: 'planned',
+          categories: ['ml'],
           stack: 'Prerequisite Graphs · Cognitive Pacing · Low-Latency CPU',
           summary:
             'A strong human tutor senses the exact moment to stay quiet, offer a small hint, or step back to a shaky foundation. Designing a sub-25ms CPU estimator over prerequisite graphs to optimize multi-step pacing for long-term retention.',
@@ -867,16 +896,30 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       subtitle:
         'Các hệ thống kỹ thuật đã hoàn thiện, nhánh nghiên cứu đang triển khai và hướng thử nghiệm sắp tới. Nhiều hướng đang mở cho trao đổi chuyên môn và hợp tác nghiên cứu.',
       filterAriaLabel: 'Lọc dự án theo trạng thái',
+      categoryFilterAriaLabel: 'Lọc dự án theo thể loại',
       tabs: [
         { id: 'all', label: 'Tất cả' },
         { id: 'completed', label: 'Đã xong' },
         { id: 'in_progress', label: 'Đang làm' },
         { id: 'planned', label: 'Dự kiến' },
       ],
+      categoryTabs: [
+        { id: 'all', label: 'Mọi thể loại' },
+        { id: 'vlm', label: 'VLM' },
+        { id: 'agentic', label: 'Agentic AI' },
+        { id: 'game', label: 'Game' },
+        { id: 'ml', label: 'ML' },
+      ],
       statusLabels: {
         completed: 'Đã xong',
         in_progress: 'Đang làm',
         planned: 'Dự kiến',
+      },
+      categoryLabels: {
+        vlm: 'VLM',
+        agentic: 'Agentic AI',
+        game: 'Game',
+        ml: 'ML',
       },
       collabNote:
         'Bạn đang giải bài toán tương tự về VLM y khoa, kiểm chứng agent hay hệ thống hình học 3D? Rất sẵn lòng trao đổi chuyên môn hoặc hợp tác cùng làm.',
@@ -886,6 +929,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'ielts-studio',
           name: 'IELTS Agentic Writing Studio',
           status: 'completed',
+          categories: ['agentic'],
           stack: 'Python · FastAPI · Vision OCR · SQLite · SSE',
           summary:
             'Hệ thống chấm và sửa bài viết IELTS gồm 6 tầng xử lý: kết hợp bộ kiểm tra số liệu biểu đồ tất định trên 340 đề để chặn lỗi bịa số, cơ chế chấm mù bản viết lại và bộ nhớ theo dõi 19 kỹ năng.',
@@ -896,6 +940,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'dark-factory-band',
           name: 'Dark Factory BAND Harness',
           status: 'completed',
+          categories: ['agentic'],
           stack: 'Python · Proven MCP · Multi-Agent CLI · Docker',
           summary:
             'Khung điều phối phát triển phần mềm đa tác tử xây trên Proven, tách biệt quyền hạn qua 4 ghế độc lập (Architect, Implementer, Blind Verifier, Release Gate) kèm cổng kiểm định tự động cho mô hình nhỏ.',
@@ -907,6 +952,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'dental-vlm',
           name: 'Mô hình VLM chẩn đoán nha khoa đa góc chụp',
           status: 'in_progress',
+          categories: ['vlm'],
           stack: 'PyTorch · Vision-Language Models · Clinical Imaging',
           summary:
             'Hồ sơ nha khoa thực tế trộn ảnh trong miệng, phim X-quang chưa gán nhãn góc chụp và bệnh án song ngữ khiến mô hình dễ bỏ sót bệnh lý hiếm. Đã nâng Macro-F1 từ 60.9% lên 82.6% qua 264 lần chạy GPU độc lập theo bệnh nhân.',
@@ -915,18 +961,20 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         },
         {
           id: 'puppeteer-lab',
-          name: 'The Puppeteer & GOD AI Lab',
+          name: 'The Puppeteer',
           status: 'in_progress',
-          stack: 'Python · FastAPI · Local LLMs · Simulation Workbench',
+          categories: ['game', 'agentic'],
+          stack: 'Python · FastAPI · Local LLMs · Agent Simulation',
           summary:
             'Làm sao để 24 nhân vật AI chạy mô hình cục bộ sống qua nhiều ngày mà không ai biết vượt quá điều mình chứng kiến và tin đồn tự biến dạng khi truyền miệng? Engine kèm giao diện web kiểm thử giúp khóa rò rỉ thông tin và giảm 62% token.',
           evidence: '33K LOC · 478 bài test · giảm 62% token',
-          repoNote: 'Bản v0.1 · Mở hợp tác Agent & Game',
+          repoNote: 'Engine v0.1 · Mở hợp tác Agent & Game',
         },
         {
           id: 'medvlm-synthesis',
           name: 'Tổng hợp tri thức Medical VLM quy mô lớn & CATA Next',
           status: 'in_progress',
+          categories: ['vlm'],
           stack: 'Python · PyTorch · Literature Mining · Med-VQA',
           summary:
             'VLM y khoa viết trôi chảy nhưng vẫn đếm sai tổn thương và nhầm đường biên. Đang vận hành hệ thống sàng lọc chuẩn PRISMA-2020 trên 1.09 triệu bài báo từ 21 nguồn để lập bản đồ điểm mù cấu trúc, song hành cùng bộ benchmark VQA chống rò rỉ ảnh.',
@@ -937,6 +985,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'morpho-decay',
           name: 'Morpho-Decay',
           status: 'in_progress',
+          categories: ['game'],
           stack: 'TypeScript · Three.js · Unity 6 · Custom Shaders',
           summary:
             'Điều gì xảy ra khi chính hình học không gian 3D trở thành ngôn ngữ di chuyển và chiến đấu? Đang thử nghiệm đấu trường đa diện sinh thủ tục, chuyển động tốc độ cao và shader HLSL/GLSL tùy biến trên hai bản chơi thử WebGL và Unity 6.',
@@ -947,6 +996,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'slm-context-compression',
           name: 'Nén ngữ cảnh dài cho mô hình đa phương thức dưới 3B',
           status: 'planned',
+          categories: ['ml'],
           stack: 'Compact Multimodal Models (0.5B-3B) · Memory & Efficiency',
           summary:
             'Nén ngữ cảnh theo hướng ngây thơ trên mô hình nhỏ dễ làm vọt chi phí prefill và giảm khả năng suy luận nhiều bước. Sau khi phân tích định lượng 82 bài báo, đang chuẩn bị PoC bộ nhớ hội thoại dài gọn nhẹ cho ngân sách GPU hạn hẹp.',
@@ -957,6 +1007,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'visual-structural-probe',
           name: 'Bộ đo độ bảo toàn cấu trúc của Vision Encoder',
           status: 'planned',
+          categories: ['vlm', 'ml'],
           stack: 'Vision Backbones · Spatial & Counting Benchmarks',
           summary:
             'Khi VLM đếm sai vật thể hoặc mất biên mảnh, thông tin cấu trúc bị rơi ngay từ bộ mã hóa ảnh hay bị tầng ngôn ngữ ghi đè? Đang thiết kế bộ đo kiểm có kiểm soát để tách bạch khả năng giữ hình học thực sự khỏi suy đoán ngôn ngữ.',
@@ -967,6 +1018,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'adaptive-tutor-planner',
           name: 'Mô hình ước lượng trạng thái người học & điều nhịp dạy',
           status: 'planned',
+          categories: ['ml'],
           stack: 'Prerequisite Graphs · Cognitive Pacing · Low-Latency CPU',
           summary:
             'Gia sư giỏi luôn biết đúng khoảnh khắc nào nên im lặng chờ học viên tự nghĩ, gợi ý nhẹ hay lùi về vá kiến thức nền. Đang thiết kế bộ ước lượng dưới 25ms trên CPU bám theo đồ thị tiên quyết để tối ưu nhịp dạy và trí nhớ dài hạn.',

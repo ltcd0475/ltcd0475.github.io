@@ -3,6 +3,8 @@ import { ArrowUpRight } from '@phosphor-icons/react';
 import {
   LINKS,
   type PortfolioCopy,
+  type ProjectCategory,
+  type ProjectCategoryTab,
   type ProjectFilterTab,
   type ProjectLifecycleStatus,
 } from '../data/portfolioData';
@@ -31,8 +33,9 @@ const STATUS_STYLE: Record<
 
 export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
   const [activeTab, setActiveTab] = useState<ProjectFilterTab>('all');
+  const [activeCategory, setActiveCategory] = useState<ProjectCategoryTab>('all');
 
-  const counts = useMemo(() => {
+  const statusCounts = useMemo(() => {
     const res: Record<ProjectFilterTab, number> = {
       all: copy.items.length,
       completed: 0,
@@ -45,10 +48,59 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
     return res;
   }, [copy.items]);
 
+  const categoryCounts = useMemo(() => {
+    const res: Record<ProjectCategoryTab, number> = {
+      all: copy.items.length,
+      vlm: 0,
+      agentic: 0,
+      game: 0,
+      ml: 0,
+    };
+    for (const item of copy.items) {
+      for (const cat of item.categories) {
+        res[cat] += 1;
+      }
+    }
+    return res;
+  }, [copy.items]);
+
+  const handleSelectStatus = (nextStatus: ProjectFilterTab) => {
+    setActiveTab(nextStatus);
+    if (nextStatus !== 'all' && activeCategory !== 'all') {
+      const hasMatch = copy.items.some(
+        (item) =>
+          item.status === nextStatus &&
+          item.categories.includes(activeCategory as ProjectCategory)
+      );
+      if (!hasMatch) {
+        setActiveCategory('all');
+      }
+    }
+  };
+
+  const handleSelectCategory = (nextCategory: ProjectCategoryTab) => {
+    setActiveCategory(nextCategory);
+    if (nextCategory !== 'all' && activeTab !== 'all') {
+      const hasMatch = copy.items.some(
+        (item) =>
+          item.status === activeTab &&
+          item.categories.includes(nextCategory as ProjectCategory)
+      );
+      if (!hasMatch) {
+        setActiveTab('all');
+      }
+    }
+  };
+
   const visibleItems = useMemo(() => {
-    if (activeTab === 'all') return copy.items;
-    return copy.items.filter((item) => item.status === activeTab);
-  }, [activeTab, copy.items]);
+    return copy.items.filter((item) => {
+      const statusMatch = activeTab === 'all' || item.status === activeTab;
+      const categoryMatch =
+        activeCategory === 'all' ||
+        item.categories.includes(activeCategory as ProjectCategory);
+      return statusMatch && categoryMatch;
+    });
+  }, [activeCategory, activeTab, copy.items]);
 
   return (
     <section id="projects" className="py-24 md:py-32 border-t border-border">
@@ -62,8 +114,8 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
           </p>
         </div>
 
-        {/* Apple-style monochrome segmented filter */}
-        <div className="mt-9">
+        {/* Dual monochrome segmented filters: Status + Category */}
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-3">
           <div
             role="group"
             aria-label={copy.filterAriaLabel}
@@ -75,7 +127,7 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => handleSelectStatus(tab.id)}
                   aria-pressed={isActive}
                   className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 min-h-[36px] text-xs sm:text-sm cursor-pointer transition-colors ${
                     isActive
@@ -89,7 +141,39 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
                       isActive ? 'opacity-80' : 'text-fg-muted'
                     }`}
                   >
-                    {counts[tab.id]}
+                    {statusCounts[tab.id]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            role="group"
+            aria-label={copy.categoryFilterAriaLabel}
+            className="flex flex-wrap sm:inline-flex items-center gap-1 rounded-2xl sm:rounded-full border border-border bg-surface p-1"
+          >
+            {copy.categoryTabs.map((tab) => {
+              const isActive = activeCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleSelectCategory(tab.id)}
+                  aria-pressed={isActive}
+                  className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 min-h-[36px] text-xs cursor-pointer transition-colors ${
+                    isActive
+                      ? 'bg-primary text-primary-fg font-medium'
+                      : 'text-fg-secondary hover:text-fg'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`font-mono text-[11px] tabular-nums ${
+                      isActive ? 'opacity-80' : 'text-fg-muted'
+                    }`}
+                  >
+                    {categoryCounts[tab.id]}
                   </span>
                 </button>
               );
@@ -107,10 +191,12 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
                 className="py-7 md:py-9 grid grid-cols-1 lg:grid-cols-12 gap-y-3.5 lg:gap-x-8 items-start"
               >
                 <div className="lg:col-span-4 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-base md:text-lg font-semibold text-fg leading-snug">
-                      {item.name}
-                    </h3>
+                  <h3 className="text-base md:text-lg font-semibold text-fg leading-snug">
+                    {item.name}
+                  </h3>
+
+                  {/* Dedicated side-by-side status + category badge row */}
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] leading-tight shrink-0 ${style.pill}`}
                     >
@@ -120,8 +206,30 @@ export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
                       />
                       <span>{copy.statusLabels[item.status]}</span>
                     </span>
+
+                    {item.categories.map((cat) => {
+                      const isCatActive = activeCategory === cat;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() =>
+                            handleSelectCategory(isCatActive ? 'all' : cat)
+                          }
+                          aria-pressed={isCatActive}
+                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] leading-tight shrink-0 cursor-pointer transition-colors ${
+                            isCatActive
+                              ? 'border-primary bg-primary text-primary-fg font-medium'
+                              : 'border-border bg-transparent text-fg-secondary hover:border-border-strong hover:text-fg'
+                          }`}
+                        >
+                          {copy.categoryLabels[cat]}
+                        </button>
+                      );
+                    })}
                   </div>
-                  <p className="mt-2 font-mono text-xs text-fg-muted leading-relaxed">
+
+                  <p className="mt-2.5 font-mono text-xs text-fg-muted leading-relaxed">
                     {item.stack}
                   </p>
                 </div>
