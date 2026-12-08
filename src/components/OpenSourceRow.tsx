@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy } from '@phosphor-icons/react';
 import type { PortfolioCopy } from '../data/portfolioData';
+import { SectionCrosshairs } from './SectionCrosshairs';
 
 interface OpenSourceRowProps {
   copy: PortfolioCopy['openSource'];
@@ -24,8 +25,9 @@ export function OpenSourceRow({ copy }: OpenSourceRowProps) {
   return (
     <section
       id="open-source"
-      className="py-24 md:py-32 border-t border-border"
+      className="relative py-24 md:py-32 border-t border-border"
     >
+      <SectionCrosshairs />
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8 md:px-12">
         <div className="max-w-[680px]">
           <h2 className="display-section font-semibold text-fg">
@@ -42,7 +44,7 @@ export function OpenSourceRow({ copy }: OpenSourceRowProps) {
             return (
               <article
                 key={item.name}
-                className="rounded-2xl border border-border bg-surface/40 p-6 md:p-8 flex flex-col justify-between gap-7 min-w-0"
+                className="rounded-2xl border border-border bg-surface/85 p-6 md:p-8 flex flex-col justify-between gap-7 min-w-0"
               >
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">

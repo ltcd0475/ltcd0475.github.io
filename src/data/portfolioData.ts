@@ -141,7 +141,6 @@ export interface PortfolioCopy {
     school: string;
     degree: string;
     period: string;
-    gpa: string;
     skillsHeading: string;
     skillGroups: { label: string; items: string }[];
     contactHeading: string;
@@ -640,10 +639,9 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       school: 'University of Science, VNU-HCM',
       degree: 'B.S. in Mathematics & Computer Science',
       period: 'Oct 2023 - Expected 2027',
-      gpa: 'GPA 8.6 / 10.0',
       skillsHeading: 'Technical focus',
       skillGroups: [
-        { label: 'Languages', items: 'Python, Rust, SQL / Cypher' },
+        { label: 'Languages', items: 'Python, Rust, C/C++, SQL / Cypher, MATLAB, R' },
         { label: 'ML & Multimodal', items: 'PyTorch, Vision-Language Models, QLoRA, Topological Data Analysis' },
         { label: 'LLM & Data Systems', items: 'Graph-RAG, Multi-Agent Systems, Neo4j, Qdrant, SymPy, Docker' },
       ],
@@ -1124,10 +1122,9 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       school: 'Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM',
       degree: 'Cử nhân Toán - Tin học',
       period: 'Thg 10 2023 - Dự kiến 2027',
-      gpa: 'GPA 8.6 / 10.0',
       skillsHeading: 'Trọng tâm kỹ thuật',
       skillGroups: [
-        { label: 'Ngôn ngữ', items: 'Python, Rust, SQL / Cypher' },
+        { label: 'Ngôn ngữ', items: 'Python, Rust, C/C++, SQL / Cypher, MATLAB, R' },
         { label: 'Học máy & Đa phương thức', items: 'PyTorch, Vision-Language Models (VLM), QLoRA, Topological Data Analysis' },
         { label: 'Hệ thống LLM & Dữ liệu', items: 'Graph-RAG, Multi-Agent Systems, Neo4j, Qdrant, SymPy, Docker' },
       ],

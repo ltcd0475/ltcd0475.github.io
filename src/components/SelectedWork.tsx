@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Pause, Play } from '@phosphor-icons/react';
 import type { Lang, PortfolioCopy, ProjectCaseStudy, ProjectId } from '../data/portfolioData';
 import { ProvenBenchmarkChart } from './diagrams/ProvenBenchmarkChart';
 import { CataArchitectureDiagram } from './diagrams/CataArchitectureDiagram';
+import { SectionCrosshairs } from './SectionCrosshairs';
 
 interface SelectedWorkProps {
   lang: Lang;
@@ -115,7 +116,8 @@ export function SelectedWork({ lang, copy, onOpenProject }: SelectedWorkProps) {
   };
 
   return (
-    <section id="work" className="py-24 md:py-36 border-t border-border">
+    <section id="work" className="relative py-24 md:py-36 border-t border-border">
+      <SectionCrosshairs />
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8 md:px-12">
         {/* Eyebrow 2 of 2 allowed on the page */}
         <div className="max-w-[680px]">

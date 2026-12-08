@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
+import { SectionCrosshairs } from './SectionCrosshairs';
 import {
   LINKS,
   type PortfolioCopy,
@@ -108,7 +109,8 @@ export function ProjectIndexSection({
   }, [activeCategory, activeTab, copy.items]);
 
   return (
-    <section id="projects" className="py-24 md:py-32 border-t border-border">
+    <section id="projects" className="relative py-24 md:py-32 border-t border-border">
+      <SectionCrosshairs />
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8 md:px-12">
         <div className="max-w-[720px]">
           <h2 className="display-section font-semibold text-fg">
@@ -292,7 +294,7 @@ export function ProjectIndexSection({
         </div>
 
         {/* Subtle collaboration invitation bar */}
-        <div className="mt-10 rounded-2xl border border-border bg-surface/40 px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="mt-10 rounded-2xl border border-border bg-surface/85 px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-xs sm:text-sm text-fg-secondary leading-relaxed">
             {copy.collabNote}
           </p>

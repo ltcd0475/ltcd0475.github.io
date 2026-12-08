@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, FilePdf } from '@phosphor-icons/react';
 import { LINKS, type PortfolioCopy } from '../data/portfolioData';
+import { SectionCrosshairs } from './SectionCrosshairs';
 
 interface FoundationFooterProps {
   copy: PortfolioCopy['foundation'];
@@ -17,7 +18,8 @@ export function FoundationFooter({ copy }: FoundationFooterProps) {
   };
 
   return (
-    <footer id="about" className="py-24 md:py-32 border-t border-border">
+    <footer id="about" className="relative z-10 py-24 md:py-32 border-t border-border">
+      <SectionCrosshairs />
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8 md:px-12">
         {/* Education + Technical Focus */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-20 border-b border-border">
@@ -25,10 +27,9 @@ export function FoundationFooter({ copy }: FoundationFooterProps) {
             <h2 className="text-base font-semibold text-fg">{copy.educationHeading}</h2>
             <p className="text-lg font-semibold text-fg mt-5">{copy.school}</p>
             <p className="text-sm text-fg-secondary mt-1.5">{copy.degree}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-fg-muted tabular-nums">
-              <span>{copy.period}</span>
-              <span className="text-fg font-medium">{copy.gpa}</span>
-            </div>
+            <p className="mt-4 font-mono text-xs text-fg-muted tabular-nums">
+              {copy.period}
+            </p>
           </div>
 
           <div className="lg:col-span-7 min-w-0">

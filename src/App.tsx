@@ -5,6 +5,7 @@ import {
   type ProjectId,
 } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
+import { BlueprintBackdrop } from './components/BlueprintBackdrop';
 import { Hero } from './components/Hero';
 import { PerspectiveSection } from './components/PerspectiveSection';
 import { SelectedWork } from './components/SelectedWork';
@@ -107,6 +108,7 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] bg-bg text-fg">
+      <BlueprintBackdrop />
       <Navbar
         lang={lang}
         theme={theme}
@@ -115,7 +117,7 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main>
+      <main className="relative z-10">
         <Hero copy={copy.hero} onOpenProject={handleOpenProject} />
         <PerspectiveSection copy={copy.perspective} />
         <SelectedWork

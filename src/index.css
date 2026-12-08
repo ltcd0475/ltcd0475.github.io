@@ -39,6 +39,12 @@
   --glass-border: rgb(10 10 11 / 0.08);
   --backdrop-scrim: rgb(10 10 11 / 0.42);
   --sheet-shadow: -24px 0 64px rgb(10 10 11 / 0.14);
+  --grid-dot: rgb(10 10 11 / 0.13);
+  --grid-line: rgb(10 10 11 / 0.04);
+  --grid-dot-active: rgb(10 10 11 / 0.34);
+  --grid-line-active: rgb(10 10 11 / 0.11);
+  --spotlight-glow: rgb(10 10 11 / 0.025);
+  --rail-line: rgb(10 10 11 / 0.075);
 }
 
 :root[data-theme="dark"] {
@@ -57,6 +63,12 @@
   --glass-border: rgb(244 244 245 / 0.12);
   --backdrop-scrim: rgb(0 0 0 / 0.66);
   --sheet-shadow: -24px 0 64px rgb(0 0 0 / 0.56);
+  --grid-dot: rgb(244 244 245 / 0.13);
+  --grid-line: rgb(244 244 245 / 0.045);
+  --grid-dot-active: rgb(244 244 245 / 0.38);
+  --grid-line-active: rgb(244 244 245 / 0.12);
+  --spotlight-glow: rgb(244 244 245 / 0.04);
+  --rail-line: rgb(244 244 245 / 0.085);
 }
 
 /* Reflect meta[name="color-scheme"] override per Modern Web Guidance */
@@ -142,6 +154,61 @@ html[lang="vi"] .display-section {
 html[lang="vi"] .display-project {
   line-height: 1.32;
   letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Architectural Blueprint Coordinate Grid & Cursor Spotlight
+   Fixed background plates isolated from text flow and reduced-motion safe.
+   ========================================================================== */
+.blueprint-grid-base {
+  background-image:
+    radial-gradient(circle, var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  background-position: center top;
+  mask-image: radial-gradient(
+    ellipse 95% 80% at 50% 28%,
+    black 30%,
+    rgb(0 0 0 / 0.45) 70%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 95% 80% at 50% 28%,
+    black 30%,
+    rgb(0 0 0 / 0.45) 70%,
+    transparent 100%
+  );
+}
+
+.blueprint-grid-spotlight {
+  background-image:
+    radial-gradient(circle, var(--grid-dot-active) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-active) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-active) 1px, transparent 1px),
+    radial-gradient(
+      380px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+      var(--spotlight-glow),
+      transparent 70%
+    );
+  background-size: 24px 24px, 96px 96px, 96px 96px, 100% 100%;
+  background-position: center top, center top, center top, 0 0;
+  mask-image: radial-gradient(
+    340px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+    black 0%,
+    transparent 72%
+  );
+  -webkit-mask-image: radial-gradient(
+    340px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+    black 0%,
+    transparent 72%
+  );
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .blueprint-grid-spotlight {
+    display: none;
+  }
 }
 
 /* ==========================================================================

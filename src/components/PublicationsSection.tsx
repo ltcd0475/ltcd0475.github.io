@@ -1,5 +1,6 @@
 import { ArrowUpRight, Trophy } from '@phosphor-icons/react';
 import { LINKS, type PortfolioCopy } from '../data/portfolioData';
+import { SectionCrosshairs } from './SectionCrosshairs';
 
 interface PublicationsSectionProps {
   copy: PortfolioCopy['publications'];
@@ -7,7 +8,8 @@ interface PublicationsSectionProps {
 
 export function PublicationsSection({ copy }: PublicationsSectionProps) {
   return (
-    <section id="publications" className="py-24 md:py-32 border-t border-border">
+    <section id="publications" className="relative py-24 md:py-32 border-t border-border">
+      <SectionCrosshairs />
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4">
           <h2 className="display-section font-semibold text-fg">{copy.heading}</h2>

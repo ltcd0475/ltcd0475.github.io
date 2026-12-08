@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import type { PortfolioCopy } from '../data/portfolioData';
+import { SectionCrosshairs } from './SectionCrosshairs';
 
 interface PerspectiveSectionProps {
   copy: PortfolioCopy['perspective'];
@@ -11,8 +12,9 @@ export function PerspectiveSection({ copy }: PerspectiveSectionProps) {
   return (
     <section
       id="perspective"
-      className="py-24 md:py-32 border-t border-border"
+      className="relative py-24 md:py-32 border-t border-border"
     >
+      <SectionCrosshairs />
       <motion.div
         className="max-w-[1160px] mx-auto px-5 sm:px-8 md:px-12"
         initial={reduce ? false : { opacity: 0, y: 18 }}
