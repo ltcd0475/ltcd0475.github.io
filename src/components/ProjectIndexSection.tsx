@@ -1,0 +1,176 @@
+import { useMemo, useState } from 'react';
+import { ArrowUpRight } from '@phosphor-icons/react';
+import {
+  LINKS,
+  type PortfolioCopy,
+  type ProjectFilterTab,
+  type ProjectLifecycleStatus,
+} from '../data/portfolioData';
+
+interface ProjectIndexSectionProps {
+  copy: PortfolioCopy['projectIndex'];
+}
+
+const STATUS_STYLE: Record<
+  ProjectLifecycleStatus,
+  { pill: string; dot: string }
+> = {
+  completed: {
+    pill: 'border-border-strong bg-surface-elevated text-fg',
+    dot: 'bg-fg',
+  },
+  in_progress: {
+    pill: 'border-border bg-surface text-fg-secondary',
+    dot: 'border border-fg bg-transparent',
+  },
+  planned: {
+    pill: 'border-border bg-transparent text-fg-muted',
+    dot: 'bg-fg-muted/70',
+  },
+};
+
+export function ProjectIndexSection({ copy }: ProjectIndexSectionProps) {
+  const [activeTab, setActiveTab] = useState<ProjectFilterTab>('all');
+
+  const counts = useMemo(() => {
+    const res: Record<ProjectFilterTab, number> = {
+      all: copy.items.length,
+      completed: 0,
+      in_progress: 0,
+      planned: 0,
+    };
+    for (const item of copy.items) {
+      res[item.status] += 1;
+    }
+    return res;
+  }, [copy.items]);
+
+  const visibleItems = useMemo(() => {
+    if (activeTab === 'all') return copy.items;
+    return copy.items.filter((item) => item.status === activeTab);
+  }, [activeTab, copy.items]);
+
+  return (
+    <section id="projects" className="py-24 md:py-32 border-t border-border">
+      <div className="max-w-[1160px] mx-auto px-5 sm:px-8 md:px-12">
+        <div className="max-w-[720px]">
+          <h2 className="display-section font-semibold text-fg">
+            {copy.heading}
+          </h2>
+          <p className="prose-copy text-sm md:text-base text-fg-secondary mt-3">
+            {copy.subtitle}
+          </p>
+        </div>
+
+        {/* Apple-style monochrome segmented filter */}
+        <div className="mt-9">
+          <div
+            role="group"
+            aria-label={copy.filterAriaLabel}
+            className="flex flex-wrap sm:inline-flex items-center gap-1 rounded-2xl sm:rounded-full border border-border bg-surface p-1"
+          >
+            {copy.tabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  aria-pressed={isActive}
+                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 min-h-[36px] text-xs sm:text-sm cursor-pointer transition-colors ${
+                    isActive
+                      ? 'bg-primary text-primary-fg font-medium'
+                      : 'text-fg-secondary hover:text-fg'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`font-mono text-[11px] tabular-nums ${
+                      isActive ? 'opacity-80' : 'text-fg-muted'
+                    }`}
+                  >
+                    {counts[tab.id]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Editorial index rows */}
+        <div className="mt-12 border-t border-border divide-y divide-border">
+          {visibleItems.map((item) => {
+            const style = STATUS_STYLE[item.status];
+            return (
+              <article
+                key={item.id}
+                className="py-7 md:py-9 grid grid-cols-1 lg:grid-cols-12 gap-y-3.5 lg:gap-x-8 items-start"
+              >
+                <div className="lg:col-span-4 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="text-base md:text-lg font-semibold text-fg leading-snug">
+                      {item.name}
+                    </h3>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] leading-tight shrink-0 ${style.pill}`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`}
+                        aria-hidden="true"
+                      />
+                      <span>{copy.statusLabels[item.status]}</span>
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-xs text-fg-muted leading-relaxed">
+                    {item.stack}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-5 min-w-0">
+                  <p className="prose-copy text-sm md:text-[15px] text-fg-secondary leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-3 min-w-0 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end justify-between gap-1.5 lg:text-right">
+                  <p className="font-mono text-xs md:text-[13px] font-medium text-fg tabular-nums">
+                    {item.evidence}
+                  </p>
+                  {item.linkUrl && item.linkLabel ? (
+                    <a
+                      href={item.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-fg-secondary hover:text-fg transition-colors py-1"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+                    </a>
+                  ) : item.repoNote ? (
+                    <p className="font-mono text-xs text-fg-muted">
+                      {item.repoNote}
+                    </p>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Subtle collaboration invitation bar */}
+        <div className="mt-10 rounded-2xl border border-border bg-surface/40 px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm text-fg-secondary leading-relaxed">
+            {copy.collabNote}
+          </p>
+          <a
+            href={`mailto:${LINKS.email}?subject=Research%20%2F%20Engineering%20Collaboration`}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-fg hover:opacity-80 transition-opacity shrink-0 py-1"
+          >
+            <span>{copy.collabAction}</span>
+            <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

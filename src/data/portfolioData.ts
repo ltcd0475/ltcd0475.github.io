@@ -1,5 +1,19 @@
 export type Lang = 'en' | 'vi';
 export type ProjectId = 'lemma' | 'proven' | 'cata';
+export type ProjectLifecycleStatus = 'completed' | 'in_progress' | 'planned';
+export type ProjectFilterTab = 'all' | ProjectLifecycleStatus;
+
+export interface ProjectIndexItem {
+  id: string;
+  name: string;
+  status: ProjectLifecycleStatus;
+  stack: string;
+  summary: string;
+  evidence: string;
+  linkLabel?: string;
+  linkUrl?: string;
+  repoNote?: string;
+}
 
 export interface MetricItem {
   value: string;
@@ -55,6 +69,7 @@ export interface OpenSourceItem {
 export interface PortfolioCopy {
   nav: {
     work: string;
+    projects: string;
     publications: string;
     about: string;
     switchToDark: string;
@@ -93,6 +108,16 @@ export interface PortfolioCopy {
     copyCmd: string;
     copied: string;
     items: OpenSourceItem[];
+  };
+  projectIndex: {
+    heading: string;
+    subtitle: string;
+    filterAriaLabel: string;
+    tabs: { id: ProjectFilterTab; label: string }[];
+    statusLabels: Record<ProjectLifecycleStatus, string>;
+    collabNote: string;
+    collabAction: string;
+    items: ProjectIndexItem[];
   };
   publications: {
     heading: string;
@@ -143,12 +168,14 @@ export const LINKS = {
   runprintRepo: 'https://github.com/ltcd0475/Runprint',
   runprintPypi: 'https://pypi.org/project/runprint/',
   myagniRepo: 'https://github.com/ltcd0475/m-yagni',
+  darkFactoryBandRepo: 'https://github.com/ltcd0475/dark-factory-band',
 } as const;
 
 export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
   en: {
     nav: {
       work: 'Work',
+      projects: 'Index',
       publications: 'Publications',
       about: 'About',
       switchToDark: 'Switch to dark mode',
@@ -215,12 +242,12 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           period: 'Feb 2026 - Present',
           tagline: '1-on-1 AI tutor with Neo4j prerequisite graphs and symbolic math grading',
           summary:
-            'Turns textbooks and slides into a prerequisite-ordered course, guides learners step by step on a live board, and checks algebra with SymPy instead of trusting LLM guesswork.',
-          stack: ['Python', 'Neo4j', 'Qdrant', 'LangChain', 'SymPy', 'FastEmbed'],
+            'Merges textbooks and slides into a prerequisite-ordered course, spots student stalls proactively, teaches on a reversible live board with interactive simulations, and checks algebra line by line with SymPy.',
+          stack: ['Python', 'FastAPI', 'React 19 / TS', 'Neo4j', 'Qdrant', 'SymPy'],
           metrics: [
-            { value: '47K LOC', label: 'Python backend, 700+ automated tests' },
+            { value: '129K LOC', label: 'Full-stack Python & React/TS, 460+ tests' },
             { value: '3 agents', label: 'Tutor, Critic, and Grader verification' },
-            { value: '1-3 hop', label: 'Prerequisite Graph-RAG retrieval' },
+            { value: '67 UI ops', label: 'Reversible live board & simulations' },
           ],
           links: {
             primaryLabel: 'Live app',
@@ -235,29 +262,29 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             architectureTitle: 'How Lemma works',
             architecturePoints: [
               {
-                title: 'Document Ingestion & Prerequisite Graph',
+                title: 'Multi-Source Syllabus Merger & Prerequisite Graph',
                 detail:
-                  'Parses PDF, PPTX, and DOCX files into a schema-validated section tree and builds a Neo4j prerequisite graph. Duplicate concepts are merged using 384-d embeddings with batched LLM adjudication.',
+                  'Parses PDF, PPTX, and DOCX textbooks and slides into a schema-validated Neo4j prerequisite graph, merges cross-source concepts with sibling contrast edges, and matches bilingual queries via Qdrant Graph-RAG.',
               },
               {
-                title: 'Small-to-Big Graph-RAG (Reverse HyDE)',
+                title: 'Proactive Struggle Gate & 67-Op Reversible Board',
                 detail:
-                  'Each query matches bilingual study questions indexed in Qdrant, fetches the parent textbook section, and expands its 1-3 hop prerequisite subgraph in Neo4j.',
+                  'Tracks student idle or stall signals with zero extra LLM tokens, teaches beat by beat with live interactive simulations on a shared board, and executes 67 typed reversible UI operations.',
               },
               {
-                title: 'Tutor, Critic, and Grader on a Shared Blackboard',
+                title: 'Tutor, Critic, and Grader with SymPy AST Sandbox',
                 detail:
-                  'Tutor teaches in short steps with Socratic checkpoints and inline SymPy math verification. Critic checks drafts against the source text and missing prerequisites. Grader checks typed or handwritten steps and logs a misconception only when backed by a verbatim quote.',
+                  'Tutor pauses at Socratic checkpoints while a restricted SymPy AST sandbox checks algebra steps. Critic audits drafts against source chapters, and Grader flags handwritten or typed slips only with a verbatim quote guard.',
               },
               {
-                title: 'Call-Stack Dialogue State & Graph-FSRS',
+                title: 'Call-Stack Dialogue, Graph-FSRS & Project Studio',
                 detail:
-                  'Side questions run in isolated context frames and return only a one-sentence summary to the main lesson. Interruptions roll history back to what the learner actually heard, and reviewing a concept gives 0.35x stability credit to its prerequisites in FSRS-4.5.',
+                  'Side questions run in isolated context frames before returning to the main derivation, Graph-FSRS spreads review stability credit along prerequisites, and Project Studio checks student work against rubrics without ghostwriting.',
               },
             ],
             resultsTitle: 'Live deployment & walkthrough',
             resultsSummary:
-              'Deployed publicly on Railway with dual local storage (offline JSON graph + embedded Qdrant) so the full backend runs cleanly with or without external database containers.',
+              'Deployed publicly on Railway with dual local storage (offline JSON graph + embedded Qdrant) and a React 19 studio frontend so the full stack runs cleanly with or without external database containers.',
             mediaCaption: 'Recorded session from Lemma live classroom (original colors).',
           },
         },
@@ -265,10 +292,10 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'proven',
           name: 'Proven',
           period: 'Mar 2026 - Present',
-          tagline: 'Rust CLI that stops AI coding agents from writing false-green tests',
+          tagline: 'Rust CLI, MCP server, and agent hooks that stop coding agents from writing false-green tests',
           summary:
-            'Extracts 3-hop AST call-graph context across 9 languages so coding agents read 71% less code, then injects live code mutations to reject tests that pass without catching real bugs.',
-          stack: ['Rust', 'tree-sitter', 'Rayon', 'AST Analysis', 'Mutation Testing'],
+            'Slices 3-hop AST call-graph context across 9 languages (-71.2% lines read), enforces sub-50ms static guards, and runs live RAII code mutations via CLI, MCP, and lifecycle hooks to reject shallow tests.',
+          stack: ['Rust', 'tree-sitter', 'MCP Server', 'Rayon', 'Mutation Testing'],
           metrics: [
             { value: '99.4%', label: 'Mutants killed across 120 OSS repos' },
             { value: '-71.2%', label: 'Fewer source lines read by agents' },
@@ -287,24 +314,24 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             architectureTitle: 'Four-stage Rust verification pipeline',
             architecturePoints: [
               {
-                title: 'Blind Spec Discovery',
+                title: 'Blind Spec Discovery & Spec-in-Graph Contracts',
                 detail:
-                  'Collects requirements from docs, docstrings, git history, and sibling guards before showing the implementation, stopping the agent from mirroring buggy code.',
+                  'Collects requirements from docs, docstrings, git history, sibling guards, and 8-field Spec-in-Graph contracts before showing implementation code, preventing agents from mirroring broken logic.',
               },
               {
-                title: '9-Language Scoped AST & Call Graph',
+                title: '9-Language Scoped AST & Sub-50ms Static Guards',
                 detail:
-                  'Uses tree-sitter and Rayon across Python, Rust, Go, TypeScript, JavaScript, C, C++, Java, and C# to return only 3-hop neighbors, compressing monorepo context by 99.4%-99.99%.',
+                  'Uses tree-sitter and Rayon across Python, Rust, Go, TypeScript, JavaScript, C, C++, Java, and C# to return 3-hop neighbors (-71.2% lines read) while flagging SQL, env, and concurrency bugs in under 50ms.',
               },
               {
                 title: 'RAII Live AST Mutation Gate',
                 detail:
-                  'Injects small operator bugs on disk, runs the native test suite, feeds surviving mutants back to the agent, and guarantees file restoration via Rust RAII.',
+                  'Injects small operator bugs on disk, runs the native test suite or test slice, feeds surviving mutants back to the agent, and guarantees file restoration via Rust RAII.',
               },
               {
-                title: 'Reusable Cross-Repo Failure Memory',
+                title: 'MCP Server, Lifecycle Hooks & Failure Memory',
                 detail:
-                  'Distills recurring missed-bug patterns into short (<80-token) rules that transfer across languages and repositories.',
+                  'Integrates natively via stdio MCP (proven mcp), Claude/Cursor/Git lifecycle hooks (proven hook), and <80-token cross-repo rules distilled from past surviving mutants.',
               },
             ],
             resultsTitle: 'Benchmarks across 120 OSS and 36 fault-seeded repos',
@@ -414,6 +441,119 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         },
       ],
     },
+    projectIndex: {
+      heading: 'Project index & research pipeline',
+      subtitle:
+        'Shipped engineering systems, active research threads, and upcoming investigations. Several active tracks are open to research or engineering collaboration.',
+      filterAriaLabel: 'Filter projects by status',
+      tabs: [
+        { id: 'all', label: 'All' },
+        { id: 'completed', label: 'Completed' },
+        { id: 'in_progress', label: 'In Progress' },
+        { id: 'planned', label: 'Planned' },
+      ],
+      statusLabels: {
+        completed: 'Completed',
+        in_progress: 'In Progress',
+        planned: 'Planned',
+      },
+      collabNote:
+        'Working on a related problem in medical VLMs, agent verification, or 3D spatial systems? Always happy to exchange ideas or collaborate.',
+      collabAction: 'Reach out to collaborate',
+      items: [
+        {
+          id: 'ielts-studio',
+          name: 'IELTS Agentic Writing Studio',
+          status: 'completed',
+          stack: 'Python · FastAPI · Vision OCR · SQLite · SSE',
+          summary:
+            'Six-stage IELTS Writing evaluator that pairs an arithmetic and spatial chart checker across 340 prompts (stopping models from inventing numbers) with blind rewrite verification and 19-skill longitudinal tracking.',
+          evidence: '32K LOC · 78/78 tests passing',
+          repoNote: 'Private Repo · Demo Upon Request',
+        },
+        {
+          id: 'dark-factory-band',
+          name: 'Dark Factory BAND Harness',
+          status: 'completed',
+          stack: 'Python · Proven MCP · Multi-Agent CLI · Docker',
+          summary:
+            'Multi-agent software harness built on Proven that splits execution across four role-isolated seats (Architect, Implementer, Blind Verifier, Release Gate) with automated preflight checks and tool-call guards for smaller models.',
+          evidence: '3K LOC · 18 automated tests',
+          linkLabel: 'GitHub',
+          linkUrl: LINKS.darkFactoryBandRepo,
+        },
+        {
+          id: 'dental-vlm',
+          name: 'Multi-View Dental Diagnosis VLM',
+          status: 'in_progress',
+          stack: 'PyTorch · Vision-Language Models · Clinical Imaging',
+          summary:
+            'Real clinical exams mix unlabelled intraoral photos, panoramic X-rays, and bilingual notes where dominant textbook priors drown out rare pathologies. Lifted patient-disjoint macro-F1 from 60.9% to 82.6% across 264 controlled GPU runs.',
+          evidence: '16.4K clinical cases · 264 GPU runs',
+          repoNote: 'Paper in Prep · Open to Clinical AI Collab',
+        },
+        {
+          id: 'puppeteer-lab',
+          name: 'The Puppeteer & GOD AI Lab',
+          status: 'in_progress',
+          stack: 'Python · FastAPI · Local LLMs · Simulation Workbench',
+          summary:
+            'Can 24 local-LLM agents inhabit a multi-day town where nobody knows more than what they personally witnessed and rumors mutate across hops? Engine and live web workbench enforce strict epistemic firewalls while cutting prompt tokens by 62%.',
+          evidence: '33K LOC · 478 tests · -62% tokens',
+          repoNote: 'v0.1 Workbench · Open to Agent & Game Collab',
+        },
+        {
+          id: 'medvlm-synthesis',
+          name: 'Million-Scale Medical VLM Synthesis & CATA Next',
+          status: 'in_progress',
+          stack: 'Python · PyTorch · Literature Mining · Med-VQA',
+          summary:
+            'Fluent medical VLMs still miscount lesions and misread boundaries. Built an automated PRISMA-2020 screening pipeline across 1.09M scholarly records (21 databases) to map structural blind spots, alongside zero-leakage VQA generalization benchmarks.',
+          evidence: '1.09M records -> 3,701 core · 160 tests',
+          repoNote: 'Survey & Follow-up · Open to Research Collab',
+        },
+        {
+          id: 'morpho-decay',
+          name: 'Morpho-Decay',
+          status: 'in_progress',
+          stack: 'TypeScript · Three.js · Unity 6 · Custom Shaders',
+          summary:
+            'What if 3D spatial geometry itself acted as the combat and movement language? Exploring procedural polyhedral arenas, high-speed spatial motion, and custom HLSL/GLSL shaders across playable WebGL and Unity 6 vertical slices.',
+          evidence: '25K LOC · Playable WebGL & Unity 6',
+          repoNote: 'Vertical Slice · Open to 3D / Shader Collab',
+        },
+        {
+          id: 'slm-context-compression',
+          name: 'Long-Context Compression for Sub-3B Multimodal Models',
+          status: 'planned',
+          stack: 'Compact Multimodal Models (0.5B-3B) · Memory & Efficiency',
+          summary:
+            'Naive context compression on small models quietly spikes prefill FLOPs and hurts multi-step reasoning. Following a quantitative audit of 82 papers, preparing a proof-of-concept for low-overhead long-horizon memory under tight GPU budgets.',
+          evidence: '82-paper FLOPs & KV-cache study',
+          repoNote: 'PoC Next · Open to Efficiency Research Collab',
+        },
+        {
+          id: 'visual-structural-probe',
+          name: 'Structural Fidelity Probes for Pretrained Vision Encoders',
+          status: 'planned',
+          stack: 'Vision Backbones · Spatial & Counting Benchmarks',
+          summary:
+            'When a vision-language model miscounts objects or loses thin boundaries, did the visual encoder drop the structure early or did language alignment overwrite it? Designing controlled probes to separate true visual geometry from language priors.',
+          evidence: 'Controlled evaluation protocol',
+          repoNote: 'Protocol Design · Open to Multimodal Collab',
+        },
+        {
+          id: 'adaptive-tutor-planner',
+          name: 'Real-Time Learner State & Pacing Planner',
+          status: 'planned',
+          stack: 'Prerequisite Graphs · Cognitive Pacing · Low-Latency CPU',
+          summary:
+            'A strong human tutor senses the exact moment to stay quiet, offer a small hint, or step back to a shaky foundation. Designing a sub-25ms CPU estimator over prerequisite graphs to optimize multi-step pacing for long-term retention.',
+          evidence: '<25ms CPU latency budget',
+          repoNote: 'Next Lemma Milestone · Open to EdTech Collab',
+        },
+      ],
+    },
     publications: {
       heading: 'Publications & recognition',
       paperTitle: 'CATA: Clinical-Aware Topological Adaptation for Generative Medical VQA',
@@ -456,6 +596,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
   vi: {
     nav: {
       work: 'Dự án',
+      projects: 'Danh mục',
       publications: 'Công bố',
       about: 'Hồ sơ',
       switchToDark: 'Chuyển sang nền tối',
@@ -522,12 +663,12 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           period: 'Thg 2 2026 - Hiện tại',
           tagline: 'Gia sư AI 1-kèm-1 dùng đồ thị tiên quyết Neo4j và chấm toán bằng SymPy',
           summary:
-            'Chuyển giáo trình và slide thành lộ trình học theo kiến thức nền, hướng dẫn từng bước trên bảng trực quan và kiểm tra biến đổi đại số bằng SymPy thay vì tin vào dự đoán của LLM.',
-          stack: ['Python', 'Neo4j', 'Qdrant', 'LangChain', 'SymPy', 'FastEmbed'],
+            'Gộp giáo trình và slide thành lộ trình theo kiến thức nền, chủ động nhận biết khi người học bí bài, giảng trực tiếp trên bảng tương tác kèm mô phỏng và chấm biến đổi đại số từng dòng bằng SymPy.',
+          stack: ['Python', 'FastAPI', 'React 19 / TS', 'Neo4j', 'Qdrant', 'SymPy'],
           metrics: [
-            { value: '47K LOC', label: 'Backend Python, hơn 700 bài test' },
+            { value: '129K LOC', label: 'Full-stack Python & React/TS, 460+ bài test' },
             { value: '3 agents', label: 'Tutor, Critic và Grader kiểm chéo' },
-            { value: '1-3 bước', label: 'Truy xuất đồ thị tiên quyết' },
+            { value: '67 UI ops', label: 'Thao tác bảng & mô phỏng có hoàn tác' },
           ],
           links: {
             primaryLabel: 'Dùng thử Live',
@@ -542,29 +683,29 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             architectureTitle: 'Cách Lemma vận hành',
             architecturePoints: [
               {
-                title: 'Nạp tài liệu & dựng đồ thị tiên quyết',
+                title: 'Gộp đa giáo trình & đồ thị tiên quyết Neo4j',
                 detail:
-                  'Phân tách tệp PDF, PPTX và DOCX thành cây mục lục kiểm tra theo schema rồi xây đồ thị kiến thức tiên quyết trên Neo4j. Các khái niệm trùng được gộp bằng embedding 384 chiều kết hợp LLM phân xử theo lô.',
+                  'Phân tách PDF, PPTX và DOCX thành đồ thị kiến thức tiên quyết có kiểm chứng schema, gộp khái niệm xuyên nhiều nguồn kèm cạnh đối chiếu các khái niệm dễ nhầm và truy xuất song ngữ qua Qdrant Graph-RAG.',
               },
               {
-                title: 'Truy xuất Graph-RAG theo hướng Reverse HyDE',
+                title: 'Nhận biết bí bài 0-token & Bảng tương tác 67 thao tác',
                 detail:
-                  'Câu hỏi được đối sánh với tập câu hỏi ôn tập song ngữ lưu trong Qdrant, lấy về mục giáo trình cha rồi mở rộng đồ thị kiến thức nền 1-3 bước trên Neo4j.',
+                  'Theo dõi tín hiệu ngập ngừng của người học mà không tốn thêm LLM token, giảng từng nhịp nhỏ kèm mô phỏng trực quan trên bảng và hỗ trợ 67 thao tác UI có thể hoàn tác tức thì.',
               },
               {
-                title: 'Ba agent Tutor, Critic, Grader trên bảng chung',
+                title: 'Tutor, Critic, Grader & Hộp cát toán học SymPy AST',
                 detail:
-                  'Tutor giảng từng bước nhỏ có điểm dừng Socratic và gọi SymPy kiểm tra đại số ngay trong luồng. Critic đối chiếu bản nháp với tài liệu gốc và kiến thức nền còn thiếu. Grader chấm bài gõ hoặc viết tay và chỉ ghi nhận lỗi hiểu sai khi trích được nguyên văn câu trả lời sai.',
+                  'Tutor dừng ở các điểm kiểm tra Socratic trong khi hộp cát SymPy AST kiểm chứng từng bước biến đổi đại số. Critic đối chiếu giáo trình gốc và Grader chỉ ghi nhận lỗi hiểu sai khi trích được nguyên văn câu trả lời sai.',
               },
               {
-                title: 'Ngữ cảnh hội thoại dạng Call-Stack & Graph-FSRS',
+                title: 'Hội thoại Call-Stack, Graph-FSRS & Project Studio',
                 detail:
-                  'Câu hỏi phụ chạy trong khung ngữ cảnh tách riêng và chỉ trả về 1 câu tóm tắt cho bài chính. Khi người học ngắt lời, lịch sử tự lùi về đúng đoạn đã nghe; mỗi lần ôn tập sẽ cộng 0.35x điểm ổn định cho kiến thức nền trong FSRS-4.5.',
+                  'Câu hỏi phụ chạy trong khung ngữ cảnh tách riêng trước khi quay lại bài chính, Graph-FSRS lan truyền điểm ôn tập về kiến thức nền, và Project Studio chấm bài làm theo rubric mà không viết hộ người học.',
               },
             ],
             resultsTitle: 'Sản phẩm chạy thật & video minh họa',
             resultsSummary:
-              'Đã triển khai công khai trên Railway với cơ chế lưu trữ kép (đồ thị JSON cục bộ + Qdrant nhúng), giúp toàn bộ backend chạy ổn định cả khi không dùng container cơ sở dữ liệu ngoài.',
+              'Đã triển khai công khai trên Railway với giao diện React 19 và cơ chế lưu trữ kép (đồ thị JSON cục bộ + Qdrant nhúng), giúp toàn bộ hệ thống chạy ổn định cả khi không dùng container cơ sở dữ liệu ngoài.',
             mediaCaption: 'Video quay trực tiếp phiên học thực tế trên Lemma (màu gốc).',
           },
         },
@@ -572,10 +713,10 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           id: 'proven',
           name: 'Proven',
           period: 'Thg 3 2026 - Hiện tại',
-          tagline: 'Công cụ Rust CLI ngăn coding agent viết các bài test xanh giả',
+          tagline: 'Công cụ Rust CLI, MCP server và hook ngăn coding agent viết các bài test xanh giả',
           summary:
-            'Trích xuất đúng vùng ngữ cảnh AST 3 bước trên 9 ngôn ngữ giúp coding agent đọc ít hơn 71% dòng code, sau đó tự chèn lỗi đột biến để bác bỏ các bài test chạy qua nhưng bỏ lọt lỗi thật.',
-          stack: ['Rust', 'tree-sitter', 'Rayon', 'Phân tích AST', 'Mutation Testing'],
+            'Trích xuất ngữ cảnh AST 3 bước trên 9 ngôn ngữ (giảm 71.2% dòng code phải đọc), kiểm tra tĩnh dưới 50ms và chạy đột biến code an toàn qua CLI, MCP cùng hook để chặn các bài test sơ sài.',
+          stack: ['Rust', 'tree-sitter', 'MCP Server', 'Phân tích AST', 'Mutation Testing'],
           metrics: [
             { value: '99.4%', label: 'Đột biến bị bắt trên 120 repo OSS' },
             { value: '-71.2%', label: 'Giảm số dòng code agent phải đọc' },
@@ -591,27 +732,27 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
             problemTitle: 'Vì sao test do AI viết vẫn xanh trên code lỗi',
             problemBody:
               'Khi thiếu công cụ phân tích tĩnh, coding agent phải đọc toàn bộ tệp mã nguồn (lãng phí hơn 70% ngữ cảnh) và dễ viết các bài test sơ sài chạy qua (exit 0) nhưng bỏ lọt ca biên hoặc hợp thức hóa luôn bug đang có.',
-            architectureTitle: 'Quy trình kiểm chứng 4 bước bằng Rust',
+            architectureTitle: 'Quy trình kiểm chứng bằng Rust',
             architecturePoints: [
               {
-                title: 'Đọc đặc tả trước khi xem code (Blind Spec Discovery)',
+                title: 'Đọc đặc tả trước khi xem code & Hợp đồng Spec-in-Graph',
                 detail:
-                  'Thu thập yêu cầu từ tài liệu, docstring, git log và các hàm kiểm tra lân cận trước khi cho agent xem mã cài đặt, tránh việc agent chép ngược lỗi thành kết quả mong đợi.',
+                  'Thu thập yêu cầu từ tài liệu, docstring, git log, các hàm kiểm tra lân cận và hợp đồng Spec-in-Graph 8 trường trước khi cho agent xem mã cài đặt, tránh chép ngược bug làm đáp án đúng.',
               },
               {
-                title: 'Chỉ mục AST & Call-Graph trên 9 ngôn ngữ',
+                title: 'Cắt lát AST 9 ngôn ngữ & Kiểm tra tĩnh dưới 50ms',
                 detail:
-                  'Dùng tree-sitter và Rayon cho Python, Rust, Go, TypeScript, JavaScript, C, C++, Java và C#, chỉ trả về các hàm liên quan trong 3 bước và nén ngữ cảnh monorepo từ 99.4% đến 99.99%.',
+                  'Dùng tree-sitter và Rayon trên Python, Rust, Go, TypeScript, JavaScript, C, C++, Java và C# để trả về đúng lân cận 3 bước (giảm 71.2% dòng code đọc), đồng thời bắt lỗi SQL, biến môi trường và đồng thời dưới 50ms.',
               },
               {
                 title: 'Cổng Mutation Testing trực tiếp an toàn bằng RAII',
                 detail:
-                  'Tự tạo lỗi đột biến toán tử ngay trên đĩa, chạy bộ test gốc của dự án, gửi các lỗi sống sót về cho agent vá và tự động hoàn nguyên mã nguồn nhờ cơ chế RAII của Rust.',
+                  'Tự tạo lỗi đột biến toán tử ngay trên đĩa, chạy bộ test gốc hoặc lát cắt test liên quan, gửi các lỗi sống sót về cho agent vá và tự hoàn nguyên mã nguồn nhờ cơ chế RAII của Rust.',
               },
               {
-                title: 'Bộ nhớ quy tắc lỗi tái sử dụng liên dự án',
+                title: 'MCP Server, Lifecycle Hooks & Bộ nhớ lỗi liên dự án',
                 detail:
-                  'Rút gọn các lỗi thường bị bỏ sót thành các quy tắc ngắn (<80 token) để tái sử dụng chéo giữa nhiều ngôn ngữ và repo khác nhau.',
+                  'Tích hợp trực tiếp qua stdio MCP (proven mcp), lifecycle hook cho Claude/Cursor/Git (proven hook) và bộ nhớ quy tắc ngắn dưới 80 token rút ra từ các lỗi từng bỏ sót.',
               },
             ],
             resultsTitle: 'Thực nghiệm trên 120 repo OSS và 36 repo cấy lỗi thật',
@@ -718,6 +859,119 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
           ],
           installCmd: 'npx skills add ltcd0475/m-yagni --skill m-yagni',
           links: [{ label: 'GitHub', url: LINKS.myagniRepo }],
+        },
+      ],
+    },
+    projectIndex: {
+      heading: 'Danh mục dự án & hướng nghiên cứu',
+      subtitle:
+        'Các hệ thống kỹ thuật đã hoàn thiện, nhánh nghiên cứu đang triển khai và hướng thử nghiệm sắp tới. Nhiều hướng đang mở cho trao đổi chuyên môn và hợp tác nghiên cứu.',
+      filterAriaLabel: 'Lọc dự án theo trạng thái',
+      tabs: [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'completed', label: 'Đã xong' },
+        { id: 'in_progress', label: 'Đang làm' },
+        { id: 'planned', label: 'Dự kiến' },
+      ],
+      statusLabels: {
+        completed: 'Đã xong',
+        in_progress: 'Đang làm',
+        planned: 'Dự kiến',
+      },
+      collabNote:
+        'Bạn đang giải bài toán tương tự về VLM y khoa, kiểm chứng agent hay hệ thống hình học 3D? Rất sẵn lòng trao đổi chuyên môn hoặc hợp tác cùng làm.',
+      collabAction: 'Liên hệ hợp tác',
+      items: [
+        {
+          id: 'ielts-studio',
+          name: 'IELTS Agentic Writing Studio',
+          status: 'completed',
+          stack: 'Python · FastAPI · Vision OCR · SQLite · SSE',
+          summary:
+            'Hệ thống chấm và sửa bài viết IELTS gồm 6 tầng xử lý: kết hợp bộ kiểm tra số liệu biểu đồ tất định trên 340 đề để chặn lỗi bịa số, cơ chế chấm mù bản viết lại và bộ nhớ theo dõi 19 kỹ năng.',
+          evidence: '32K LOC · 78/78 bài test đạt',
+          repoNote: 'Repo riêng tư · Demo theo yêu cầu',
+        },
+        {
+          id: 'dark-factory-band',
+          name: 'Dark Factory BAND Harness',
+          status: 'completed',
+          stack: 'Python · Proven MCP · Multi-Agent CLI · Docker',
+          summary:
+            'Khung điều phối phát triển phần mềm đa tác tử xây trên Proven, tách biệt quyền hạn qua 4 ghế độc lập (Architect, Implementer, Blind Verifier, Release Gate) kèm cổng kiểm định tự động cho mô hình nhỏ.',
+          evidence: '3K LOC · 18 bài test tự động',
+          linkLabel: 'GitHub',
+          linkUrl: LINKS.darkFactoryBandRepo,
+        },
+        {
+          id: 'dental-vlm',
+          name: 'Mô hình VLM chẩn đoán nha khoa đa góc chụp',
+          status: 'in_progress',
+          stack: 'PyTorch · Vision-Language Models · Clinical Imaging',
+          summary:
+            'Hồ sơ nha khoa thực tế trộn ảnh trong miệng, phim X-quang chưa gán nhãn góc chụp và bệnh án song ngữ khiến mô hình dễ bỏ sót bệnh lý hiếm. Đã nâng Macro-F1 từ 60.9% lên 82.6% qua 264 lần chạy GPU độc lập theo bệnh nhân.',
+          evidence: '16.4K ca lâm sàng · 264 runs GPU',
+          repoNote: 'Đang viết bài báo · Mở hợp tác AI y khoa',
+        },
+        {
+          id: 'puppeteer-lab',
+          name: 'The Puppeteer & GOD AI Lab',
+          status: 'in_progress',
+          stack: 'Python · FastAPI · Local LLMs · Simulation Workbench',
+          summary:
+            'Làm sao để 24 nhân vật AI chạy mô hình cục bộ sống qua nhiều ngày mà không ai biết vượt quá điều mình chứng kiến và tin đồn tự biến dạng khi truyền miệng? Engine kèm giao diện web kiểm thử giúp khóa rò rỉ thông tin và giảm 62% token.',
+          evidence: '33K LOC · 478 bài test · giảm 62% token',
+          repoNote: 'Bản v0.1 · Mở hợp tác Agent & Game',
+        },
+        {
+          id: 'medvlm-synthesis',
+          name: 'Tổng hợp tri thức Medical VLM quy mô lớn & CATA Next',
+          status: 'in_progress',
+          stack: 'Python · PyTorch · Literature Mining · Med-VQA',
+          summary:
+            'VLM y khoa viết trôi chảy nhưng vẫn đếm sai tổn thương và nhầm đường biên. Đang vận hành hệ thống sàng lọc chuẩn PRISMA-2020 trên 1.09 triệu bài báo từ 21 nguồn để lập bản đồ điểm mù cấu trúc, song hành cùng bộ benchmark VQA chống rò rỉ ảnh.',
+          evidence: '1.09M bài -> 3,701 bài lõi · 160 tests',
+          repoNote: 'Khảo sát & mở rộng · Mở hợp tác nghiên cứu',
+        },
+        {
+          id: 'morpho-decay',
+          name: 'Morpho-Decay',
+          status: 'in_progress',
+          stack: 'TypeScript · Three.js · Unity 6 · Custom Shaders',
+          summary:
+            'Điều gì xảy ra khi chính hình học không gian 3D trở thành ngôn ngữ di chuyển và chiến đấu? Đang thử nghiệm đấu trường đa diện sinh thủ tục, chuyển động tốc độ cao và shader HLSL/GLSL tùy biến trên hai bản chơi thử WebGL và Unity 6.',
+          evidence: '25K LOC · Bản chơi thử WebGL & Unity 6',
+          repoNote: 'Đã có bản chơi thử · Mở hợp tác 3D / Shader',
+        },
+        {
+          id: 'slm-context-compression',
+          name: 'Nén ngữ cảnh dài cho mô hình đa phương thức dưới 3B',
+          status: 'planned',
+          stack: 'Compact Multimodal Models (0.5B-3B) · Memory & Efficiency',
+          summary:
+            'Nén ngữ cảnh theo hướng ngây thơ trên mô hình nhỏ dễ làm vọt chi phí prefill và giảm khả năng suy luận nhiều bước. Sau khi phân tích định lượng 82 bài báo, đang chuẩn bị PoC bộ nhớ hội thoại dài gọn nhẹ cho ngân sách GPU hạn hẹp.',
+          evidence: 'Hoàn tất phân tích định lượng 82 bài báo',
+          repoNote: 'Chuẩn bị PoC · Mở hợp tác nghiên cứu',
+        },
+        {
+          id: 'visual-structural-probe',
+          name: 'Bộ đo độ bảo toàn cấu trúc của Vision Encoder',
+          status: 'planned',
+          stack: 'Vision Backbones · Spatial & Counting Benchmarks',
+          summary:
+            'Khi VLM đếm sai vật thể hoặc mất biên mảnh, thông tin cấu trúc bị rơi ngay từ bộ mã hóa ảnh hay bị tầng ngôn ngữ ghi đè? Đang thiết kế bộ đo kiểm có kiểm soát để tách bạch khả năng giữ hình học thực sự khỏi suy đoán ngôn ngữ.',
+          evidence: 'Đang hoàn thiện giao thức đo kiểm',
+          repoNote: 'Thiết kế giao thức · Mở hợp tác nghiên cứu',
+        },
+        {
+          id: 'adaptive-tutor-planner',
+          name: 'Mô hình ước lượng trạng thái người học & điều nhịp dạy',
+          status: 'planned',
+          stack: 'Prerequisite Graphs · Cognitive Pacing · Low-Latency CPU',
+          summary:
+            'Gia sư giỏi luôn biết đúng khoảnh khắc nào nên im lặng chờ học viên tự nghĩ, gợi ý nhẹ hay lùi về vá kiến thức nền. Đang thiết kế bộ ước lượng dưới 25ms trên CPU bám theo đồ thị tiên quyết để tối ưu nhịp dạy và trí nhớ dài hạn.',
+          evidence: 'Ngân sách độ trễ <25ms trên CPU',
+          repoNote: 'Cột mốc tiếp theo của Lemma · Mở hợp tác',
         },
       ],
     },

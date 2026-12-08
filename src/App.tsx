@@ -9,6 +9,7 @@ import { Hero } from './components/Hero';
 import { PerspectiveSection } from './components/PerspectiveSection';
 import { SelectedWork } from './components/SelectedWork';
 import { OpenSourceRow } from './components/OpenSourceRow';
+import { ProjectIndexSection } from './components/ProjectIndexSection';
 import { PublicationsSection } from './components/PublicationsSection';
 import { FoundationFooter } from './components/FoundationFooter';
 import { CaseStudySheet } from './components/CaseStudySheet';
@@ -123,6 +124,7 @@ export default function App() {
           onOpenProject={handleOpenProject}
         />
         <OpenSourceRow copy={copy.openSource} />
+        <ProjectIndexSection copy={copy.projectIndex} />
         <PublicationsSection copy={copy.publications} />
       </main>
 

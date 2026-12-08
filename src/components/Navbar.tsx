@@ -31,6 +31,9 @@ export function Navbar({
             <a href="#work" className="hover:text-fg transition-colors py-1">
               {copy.work}
             </a>
+            <a href="#projects" className="hover:text-fg transition-colors py-1">
+              {copy.projects}
+            </a>
             <a href="#publications" className="hover:text-fg transition-colors py-1">
               {copy.publications}
             </a>
